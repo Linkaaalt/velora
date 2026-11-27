@@ -705,7 +705,7 @@
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var href = a.getAttribute('href');
       if (!href || href[0] === '#' || /^(tel:|mailto:|https?:|javascript:)/.test(href) || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-no-transition') || a.hasAttribute('data-leave')) return;
-      var url = new URL(href, location.href);
+      var url = new URL(a.href); // a.href учитывает <base> (нужно для 404 на GitHub Pages)
       if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
       e.preventDefault();
       if (window.VL_beforeLeave && window.VL_beforeLeave(url.href) === false) return;
