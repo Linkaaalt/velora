@@ -330,6 +330,14 @@ textarea.inp{min-height:110px;padding:14px 16px;resize:vertical;display:block}
   .sum-det.sheet-in{animation:bkSheet .32s cubic-bezier(.2,.7,.2,1) both}
   .bk-sum.open .sum-tot{animation:bkFade .3s ease both}
 }
+@media (max-width:640px){
+.opt{grid-template-columns:minmax(0,1fr) auto!important;padding:12px 0!important;gap:6px 12px!important}
+.opt-txt{grid-row:1 / span 2}
+.opt-n{font-size:18px!important}
+.opt-sub{font-size:13px!important}
+.opt-p{font-size:15px!important}
+.add{grid-column:2!important;width:auto!important;min-width:0!important;min-height:36px!important;padding:0 12px!important;font-size:13px!important}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .ok-ic path{stroke-dashoffset:0!important}

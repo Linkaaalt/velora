@@ -85,6 +85,16 @@ details p{margin:0 0 24px;max-width:680px;font:400 17px/1.65 'Manrope',sans-seri
 .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:70;background:#211D1C;color:#FFFFFF;padding:16px 22px;display:flex;gap:12px;align-items:center;font:600 15px/1.4 'Manrope',sans-serif;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
 @media (max-width:960px){.hide-m{display:none!important}.row{grid-template-columns:minmax(0,1fr) auto 52px}.row .dur{display:none}}
 @media (max-width:640px){.demo-full{display:none}.demo-short{display:inline}}
+@media (max-width:640px){
+.mgrid{grid-template-columns:1fr 1fr!important;gap:28px 12px!important}
+.mgrid article{gap:10px!important}
+.mgrid .frame{aspect-ratio:3/4!important}
+.mgrid .nmlink{font-size:18px!important}
+.mgrid article > div:nth-child(2) > span{font-size:13px!important;line-height:1.35!important}
+.mgrid .chip{display:none!important}
+.mgrid article > div:last-child{flex-direction:column;align-items:flex-start!important;gap:6px!important;padding-top:10px!important}
+.mgrid .mfree{font-size:13px!important}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* --- masters page --- */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}

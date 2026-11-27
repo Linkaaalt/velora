@@ -156,6 +156,93 @@ details{overflow:hidden}
 .vl-sel-head::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;background:#E5DFDB;border-radius:2px}
 .vl-sel-close{width:44px;height:44px;border:0;background:none;cursor:pointer;color:#211D1C;display:flex;align-items:center;justify-content:center}
 
+
+/* ===================== компактная мобильная версия (≤640px) =====================
+   Десктопные отступы секций 88–128px на телефоне превращаются в 40–48px,
+   крупные промежутки сеток — в 24–28px, подвал собирается в 2 колонки. */
+@media (max-width:640px){
+  main [style*="padding-top:64px"]:not(.hero-inner),
+  main [style*="padding-top:72px"]:not(.hero-inner),
+  main [style*="padding-top:80px"]:not(.hero-inner),
+  main [style*="padding-top:88px"]:not(.hero-inner),
+  main [style*="padding-top:96px"]:not(.hero-inner),
+  main [style*="padding-top:104px"]:not(.hero-inner),
+  main [style*="padding-top:112px"]:not(.hero-inner),
+  main [style*="padding-top:120px"]:not(.hero-inner),
+  main [style*="padding-top:128px"]:not(.hero-inner),
+  main [style*="padding-top:140px"]:not(.hero-inner),
+  main [style*="padding-top:160px"]:not(.hero-inner){padding-top:44px!important}
+  main [style*="padding-bottom:64px"]:not(.hero-inner),
+  main [style*="padding-bottom:72px"]:not(.hero-inner),
+  main [style*="padding-bottom:80px"]:not(.hero-inner),
+  main [style*="padding-bottom:88px"]:not(.hero-inner),
+  main [style*="padding-bottom:96px"]:not(.hero-inner),
+  main [style*="padding-bottom:104px"]:not(.hero-inner),
+  main [style*="padding-bottom:112px"]:not(.hero-inner),
+  main [style*="padding-bottom:120px"]:not(.hero-inner),
+  main [style*="padding-bottom:128px"]:not(.hero-inner),
+  main [style*="padding-bottom:140px"]:not(.hero-inner),
+  main [style*="padding-bottom:160px"]:not(.hero-inner){padding-bottom:48px!important}
+  main [style*="gap:48px"],
+  main [style*="gap:56px"],
+  main [style*="gap:64px"],
+  main [style*="gap:72px"],
+  main [style*="gap:80px"],
+  main [style*="gap:96px"]{row-gap:24px!important}
+  main [style*="margin-bottom:40px"],
+  main [style*="margin-bottom:44px"],
+  main [style*="margin-bottom:48px"],
+  main [style*="margin-bottom:56px"],
+  main [style*="margin-bottom:64px"]{margin-bottom:24px!important}
+  main [style*="margin-top:40px"],
+  main [style*="margin-top:48px"],
+  main [style*="margin-top:56px"],
+  main [style*="margin-top:64px"]{margin-top:28px!important}
+  main .h2{font-size:clamp(30px,8.4vw,38px)!important}
+  main h2.disp[style*="clamp(44px"]{font-size:clamp(30px,9.6vw,40px)!important}
+  main .lead{font-size:16px!important}
+  main .body{font-size:16px!important;line-height:1.65!important}
+
+  /* подвал */
+  footer > div{padding-top:44px!important;padding-bottom:28px!important;gap:32px!important}
+  footer > div > div:first-child{display:grid!important;grid-template-columns:1fr 1fr;gap:28px 16px!important}
+  footer > div > div:first-child > div:first-child{grid-column:1/-1;max-width:none!important;flex:none!important;gap:16px!important}
+  footer > div > div:first-child > nav{gap:10px!important}
+  footer > div > div:first-child > nav:last-child{grid-column:1/-1}
+  footer .flink{font-size:14px!important}
+  footer .credit{padding-top:24px!important;gap:12px!important}
+  footer .credit p{font-size:14px!important;line-height:1.5!important}
+  footer .disp[style*="font-size:30px"]{font-size:24px!important}
+  /* строки услуг в каталогах */
+  main a.row{padding:14px 0!important;gap:6px 12px!important}
+  main a.row .nm{font-size:19px!important}
+  main a.row .meta2,main a.row .vars-line,main a.row [style*="font:400 15px/1.45"]{font-size:13px!important;line-height:1.4!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  main a.row .go{width:40px!important;height:40px!important}
+  /* карточки мастеров везде по 2 в ряд */
+  main div:has(> a.mcard){grid-template-columns:1fr 1fr!important;gap:22px 12px!important}
+  main a.mcard{gap:10px!important}
+  main .mcard .reveal{display:none!important}
+  main .mcard .nm{font-size:18px!important}
+  main .mcard .nm + span{font-size:13px!important;line-height:1.35!important}
+  /* сетки работ (категория, услуга) — 2 колонки, квадраты */
+  main div:has(> button.wk){grid-template-columns:1fr 1fr!important;gap:8px!important}
+  main button.wk .frame{aspect-ratio:1/1!important}
+  main button.wk > :not(.frame){display:none!important}
+  /* крупные фото на первом экране страниц — ниже */
+  main img[fetchpriority="high"]:not(.hero-img){max-height:320px!important;object-fit:cover}
+  main img[style*="aspect-ratio:4/5"]{aspect-ratio:4/3!important}
+  main .mh-img{max-height:340px!important;object-fit:cover;object-position:center 25%}
+  /* мозаики работ */
+  main .pf{grid-template-columns:1fr 1fr!important;grid-auto-rows:150px!important;gap:8px!important}
+  main .pf > *{grid-column:auto!important;grid-row:auto!important}
+  main .pf .cap{display:none!important}
+  main .pf-grid{columns:2!important;column-gap:8px!important}
+  main .pf-grid figure{margin-bottom:8px!important}
+  main .pf-grid figcaption{display:none!important}
+  /* вопросы-ответы */
+  main details summary{padding:16px 0!important;font-size:16px!important;gap:16px!important}
+  main details p{margin-bottom:16px!important;font-size:15px!important}
+}
 /* ------------------------------------------------------- общий адаптив */
 /* крупные заголовки на узких телефонах: уменьшаются по ширине экрана, без переносов */
 h1,h2,h3{-webkit-hyphens:manual;hyphens:manual}
