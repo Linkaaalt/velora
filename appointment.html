@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELORA — запись VL-2811-1100-K7</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6;color:#211D1C;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#211D1C}a:hover{color:#852D45}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid #852D45;outline-offset:3px}
+.disp{font-family:'Playfair Display',Georgia,'Times New Roman',serif}
+.wrap{max-width:1360px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+.kicker{margin:0;font:700 13px/1.3 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#852D45}
+.h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(52px,6.2vw,96px);line-height:.96;letter-spacing:-.025em}
+.h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.015em}
+.h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(24px,2.2vw,30px);line-height:1.15}
+.lead{margin:0;font:400 18px/1.6 'Manrope',sans-serif;color:#4A4341}
+.body{margin:0;font:400 17px/1.7 'Manrope',sans-serif;color:#4A4341}
+.muted{color:#6E6663}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;font:700 16px/1 'Manrope',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap;border:0;border-radius:0}
+.btn-wine{background:#852D45;color:#FFFFFF}.btn-wine:hover{background:#6E2539;color:#FFFFFF}
+.btn-wine:disabled{background:#C9B7BC;cursor:not-allowed}
+.btn-white{background:#FFFFFF;color:#451D2A}.btn-white:hover{background:#F0ECE7;color:#451D2A}
+.btn-outline{background:transparent;color:#211D1C;border:1.5px solid #211D1C}.btn-outline:hover{background:#211D1C;color:#FFFFFF}
+.btn-sm{min-height:44px;padding:0 18px;font-size:14px}
+.alink{display:inline-flex;align-items:center;gap:10px;font:700 16px/1.3 'Manrope',sans-serif;color:#211D1C;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.alink svg{transition:transform .25s}.alink:hover{color:#852D45}.alink:hover svg{transform:translateX(4px)}
+.lnk{background:none;border:0;padding:6px 0;cursor:pointer;font:700 14px/1.3 'Manrope',sans-serif;color:#211D1C;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#D9D1CC}
+.lnk:hover{color:#852D45;text-decoration-color:#852D45}
+.nav a{font:600 15px/1 'Manrope',sans-serif;text-decoration:none;color:#211D1C;padding:10px 0;border-bottom:1.5px solid transparent}
+.nav a:hover,.nav a[aria-current="page"]{border-color:#211D1C;color:#211D1C}
+.crumbs{font:500 14px/1.4 'Manrope',sans-serif;color:#6E6663;display:flex;gap:10px;flex-wrap:wrap}
+.crumbs a{color:#6E6663}
+.tab{min-height:46px;padding:0 18px;border:1.5px solid #E5DFDB;background:#FFFFFF;color:#211D1C;font:600 15px/1 'Manrope',sans-serif;cursor:pointer;white-space:nowrap;border-radius:0}
+.tab:hover{border-color:#211D1C}.tab.on{background:#211D1C;border-color:#211D1C;color:#FFFFFF}
+.inp{width:100%;min-height:54px;padding:0 16px;border:1.5px solid #D9D1CC;background:#FFFFFF;font:500 17px/1.3 'Manrope',sans-serif;color:#211D1C;border-radius:0}
+.inp:focus{border-color:#211D1C;outline:none}
+textarea.inp{min-height:110px;padding:14px 16px;resize:vertical}
+select.inp{cursor:pointer}
+.flab{font:700 14px/1.3 'Manrope',sans-serif;color:#211D1C}
+.err{display:flex;gap:8px;align-items:center;font:600 14px/1.4 'Manrope',sans-serif;color:#B3261E;margin:0}
+.chip{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;background:#F0ECE7;font:600 14px/1 'Manrope',sans-serif;color:#211D1C}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 52px;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid #E5DFDB;text-decoration:none;color:#211D1C}
+.row .go{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1.5px solid #E5DFDB;transition:background .2s,border-color .2s,color .2s}
+.row:hover{color:#211D1C}.row:hover .go{background:#852D45;border-color:#852D45;color:#FFFFFF}.row:hover .nm{color:#852D45}
+.card{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:#211D1C}
+.card .frame{position:relative;overflow:hidden}
+.card img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.035)}
+.card:hover .nm{color:#852D45}
+.mcard .reveal{position:absolute;left:0;right:0;bottom:0;background:#451D2A;color:#FFFFFF;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font:700 15px/1 'Manrope',sans-serif;transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mcard:hover .reveal,.mcard:focus-visible .reveal{transform:none}
+.badge{display:inline-flex;gap:8px;align-items:center;min-height:32px;padding:0 12px;font:700 13px/1 'Manrope',sans-serif}
+.b-up{background:#F6EEDF;color:#7A4E14}.b-done{background:#E8F1EB;color:#2F6B48}.b-cancel{background:#F7E8E6;color:#9E2A22}
+.slot{min-height:48px;border:1.5px solid #E5DFDB;background:#FFFFFF;font:700 15px/1 'Manrope',sans-serif;color:#211D1C;cursor:pointer}
+.slot:hover{border-color:#211D1C}.slot.on{background:#852D45;border-color:#852D45;color:#FFFFFF}
+.slot:disabled{background:transparent;border-style:dashed;color:#A89F9B;text-decoration:line-through;cursor:not-allowed}
+details{border-bottom:1px solid #E5DFDB}
+details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:600 18px/1.4 'Manrope',sans-serif;color:#211D1C}
+details summary::-webkit-details-marker{display:none}
+details summary .pm{flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{margin:0 0 24px;max-width:680px;font:400 17px/1.65 'Manrope',sans-serif;color:#4A4341}
+.prose h2{margin:56px 0 16px;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:32px;line-height:1.15}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{font:400 17px/1.75 'Manrope',sans-serif;color:#3A3331}
+.prose p{margin:0 0 14px}
+.prose ul{margin:0 0 14px;padding-left:22px}
+.prose li{margin:0 0 6px}
+.toc a{display:block;padding:8px 0;font:600 15px/1.4 'Manrope',sans-serif;color:#4A4341;text-decoration:none;border-left:2px solid transparent;padding-left:14px}
+.toc a:hover{color:#852D45;border-color:#852D45}
+.demo-note{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;background:#F0ECE7;font:500 15px/1.55 'Manrope',sans-serif;color:#4A4341}
+.demo-bar a{color:#FAF9F6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(250,249,246,.45)}
+.demo-bar a:hover{color:#FFFFFF;text-decoration-color:#FFFFFF}
+.demo-short{display:none}
+.credit a{color:#FFFFFF;font:700 15px/1.4 'Manrope',sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}
+.credit a:hover{color:#FFFFFF;border-color:#FFFFFF}
+.flink{color:#D9D1CC;text-decoration:none;font:500 15px/1.4 'Manrope',sans-serif}
+.flink:hover{color:#FFFFFF;text-decoration:underline}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(20,16,15,.86);display:flex;align-items:center;justify-content:center;padding:24px}
+.dialog{background:#FFFFFF;max-width:480px;width:100%;padding:36px;display:flex;flex-direction:column;gap:18px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:70;background:#211D1C;color:#FFFFFF;padding:16px 22px;display:flex;gap:12px;align-items:center;font:600 15px/1.4 'Manrope',sans-serif;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+@media (max-width:960px){.hide-m{display:none!important}.row{grid-template-columns:minmax(0,1fr) auto 52px}.row .dur{display:none}}
+@media (max-width:640px){.demo-full{display:none}.demo-short{display:inline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.day{min-height:52px;padding:0 16px;border:1.5px solid #E5DFDB;background:#FFFFFF;font:700 15px/1 'Manrope',sans-serif;cursor:pointer}.day:hover{border-color:#211D1C}.day.on{background:#211D1C;color:#FFFFFF;border-color:#211D1C}
+/* page:custom */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ad-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:40px}
+.ad-num{font:700 14px/1 'Manrope',sans-serif;letter-spacing:.04em;color:#6E6663}
+.ad-h1{font-size:clamp(34px,5vw,76px)!important;overflow-wrap:anywhere}
+.ad-body{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.ad-main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.ad-side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.ad-box{background:#FFFFFF;border:1px solid #E5DFDB;padding:32px;display:flex;flex-direction:column;gap:24px}
+.ad-master{display:flex;gap:18px;align-items:center}
+.ad-master img{width:72px;height:88px;flex:none;object-fit:cover;background:#F0ECE7}
+.ad-master a.disp{font-size:26px;font-weight:500;text-decoration:none}
+.ad-tbl{width:100%;border-collapse:collapse;border-top:1.5px solid #211D1C}
+.ad-tbl td{padding:16px 0;font:600 16px/1.4 'Manrope',sans-serif;vertical-align:top}
+.ad-tbl tr{border-bottom:1px solid #E5DFDB}
+.ad-tbl tr:last-child{border-bottom:0}
+.ad-tbl td.d{padding:16px 12px;font-weight:500;font-size:15px;color:#6E6663;white-space:nowrap}
+.ad-tbl td.p{text-align:right;white-space:nowrap}
+.ad-tbl tr.disc td{color:#2F6B48}
+.ad-tbl tr.tot td{padding:18px 0;font-weight:700;font-size:17px}
+.ad-tbl tr.tot td.d{padding:18px 12px;font-weight:500;font-size:15px}
+.ad-tbl tr.tot td.p span{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:500}
+.ad-guest{display:flex;flex-wrap:wrap;gap:6px 24px;font:500 15px/1.5 'Manrope',sans-serif;color:#4A4341;padding-top:4px;border-top:1px solid #EFEAE6;padding-top:20px}
+.ad-guest b{color:#211D1C;font-weight:700}
+.ad-note{margin:0;font:500 14px/1.5 'Manrope',sans-serif;color:#6E6663}
+.ad-r{background:#FFFFFF;border:1.5px solid #211D1C;padding:32px;display:flex;flex-direction:column;gap:22px;scroll-margin-top:110px}
+.ad-r-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ad-days-wrap{display:flex;align-items:center;gap:8px}
+.ad-days{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.ad-days .day{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:84px}
+.ad-days .day small{font:500 12px/1 'Manrope',sans-serif;color:#6E6663}
+.ad-days .day.on small{color:#DCC6CB}
+.ad-days .day:disabled{background:transparent;border-style:dashed;color:#A89F9B;cursor:not-allowed}
+.ad-days .day:disabled small{color:#A89F9B}
+.ad-nav{width:44px;height:52px;flex:none;border:1.5px solid #E5DFDB;background:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#211D1C}
+.ad-nav:hover:not(:disabled){border-color:#211D1C}
+.ad-nav:disabled{opacity:.35}
+.ad-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slot.cur{border-style:solid;border-color:#852D45;color:#852D45;text-decoration:none;background:#FBF3F5}
+.ad-msg{margin:0;padding:18px;background:#FAF9F6;border:1px dashed #D9D1CC;font:500 15px/1.5 'Manrope',sans-serif;color:#4A4341}
+.ad-sum{margin:0;font:600 15px/1.5 'Manrope',sans-serif;color:#211D1C;min-height:22px}
+.ad-acts{background:#FFFFFF;border:1px solid #E5DFDB;padding:28px;display:flex;flex-direction:column;gap:10px}
+.ad-acts .btn{width:100%}
+.btn-cx{background:transparent;color:#9E2A22;border:1.5px solid #E5DFDB}.btn-cx:hover{border-color:#9E2A22;color:#9E2A22;background:#FBF3F2}
+.ad-warn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:#F6EEDF;color:#5E3C10;font:500 15px/1.5 'Manrope',sans-serif;margin:0}
+.ad-warn a{color:#5E3C10;font-weight:700;white-space:nowrap}
+.ad-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ad-hist li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid #EFEAE6;font:500 15px/1.5 'Manrope',sans-serif;color:#4A4341}
+.ad-hist li:last-child{border-bottom:0}
+.ad-hist time{color:#6E6663;font-size:14px}
+.ad-empty{flex:1 1 100%;max-width:760px;border:1px solid #E5DFDB;background:#FFFFFF;padding:56px clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:18px}
+.ad-empty .t{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:34px;line-height:1.15}
+.ad-find{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.ad-find .inp{flex:1 1 260px;text-transform:uppercase}
+.ad-find .inp::placeholder{text-transform:none}
+@media (max-width:640px){
+  .ad-box,.ad-r{padding:20px;gap:20px}
+  .ad-acts{padding:20px}
+  .ad-master a.disp{font-size:22px}
+  .ad-tbl td{font-size:15px}
+  .ad-tbl td.d{display:none}
+  .ad-tbl tr.tot td.p span{font-size:26px}
+  .ad-days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .ad-days::-webkit-scrollbar{display:none}
+  .ad-days .day{flex:none;min-width:78px;padding:0 10px}
+  .ad-nav{width:36px}
+  .ad-slots{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+  .ad-r .btn{width:100%}
+  .ad-hist li{grid-template-columns:1fr}
+  .ad-empty .t{font-size:28px}
+  .ad-find .btn{width:100%}
+}
+.slot,.day,.ad-nav{transition:background .2s,border-color .2s,color .2s,transform .15s}
+.slot:active:not(:disabled),.day:active:not(:disabled){transform:scale(.95)}
+.slot.on,.day.on{animation:ad-pop .34s cubic-bezier(.2,.7,.2,1)}
+@keyframes ad-pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+.ad-acts .btn{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.ad-acts .btn:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.slot.on,.day.on{animation:none}}
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="appointment">
+<div style="background:#FAF9F6">
+
+<div class="demo-bar" role="region" aria-label="Демонстрационный режим" style="background:#451D2A;color:#FAF9F6">
+<div class="wrap" style="min-height:34px;display:flex;align-items:center;justify-content:center;gap:8px;font:500 13px/1.3 'Manrope',sans-serif;text-align:center">
+<span class="demo-full">Демонстрационный сайт · Хотите такой для своего бизнеса?</span><span class="demo-short">Демо-сайт ·</span>
+<a href="https://t.me/dev_linaaa" target="_blank" rel="noopener noreferrer"><span class="demo-full">Обсудить проект ↗</span><span class="demo-short">Заказать подобный ↗</span></a>
+</div>
+</div>
+
+<header style="position:sticky;top:0;z-index:30;background:#FAF9F6;border-bottom:1px solid #E5DFDB">
+<div class="wrap" style="min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+<a href="index.html" aria-label="VELORA — на главную" style="text-decoration:none;display:flex;align-items:center;gap:14px"><svg width="30" height="30" viewbox="0 0 64 64" aria-hidden="true"><path d="M8 12h15l13.5 38L32 58z" fill="#211D1C"></path><path d="M30.5 58L50 12h4L33 58z" fill="#211D1C"></path></svg><span class="disp" style="font-size:26px;font-weight:600;letter-spacing:.2em">VELORA</span></a>
+<nav class="nav hide-m" aria-label="Основная навигация" style="display:flex;gap:34px"><a href="services.html">Услуги</a><a href="prices.html">Прайс</a><a href="masters.html">Мастера</a><a href="portfolio.html">Работы</a><a href="about.html">О салоне</a><a href="contacts.html">Контакты</a></nav>
+<div style="display:flex;align-items:center;gap:28px"><a href="tel:+74950102030" class="hide-m" style="font:700 15px/1 'Manrope',sans-serif;text-decoration:none">+7 (495) 010-20-30</a><a href="booking.html" class="btn btn-wine" style="min-height:48px;padding:0 24px;font-size:15px">Онлайн-запись</a></div>
+</div>
+</header>
+<main id="ad-root">
+<section class="wrap" style="padding-top:32px;padding-bottom:40px"><nav aria-label="Хлебные крошки" class="crumbs"><a href="index.html">Главная</a><span aria-hidden="true">/</span><a href="appointments.html">Мои записи</a><span aria-hidden="true">/</span><span aria-current="page" style="color:#211D1C" id="ad-crumb">Запись</span></nav><div id="ad-head" class="ad-head"><div style="display:flex;flex-direction:column;gap:14px"><span class="ad-num">&nbsp;</span><h1 class="h1 ad-h1">Загружаем запись…</h1></div></div></section>
+<section class="wrap ad-body" id="ad-body" style="padding-bottom:104px"></section>
+</main>
+<footer style="background:#211D1C;color:#D9D1CC">
+<div class="wrap" style="padding-top:88px;padding-bottom:40px;display:flex;flex-direction:column;gap:64px">
+<div style="display:flex;flex-wrap:wrap;gap:48px 72px;justify-content:space-between">
+<div style="flex:1 1 300px;max-width:360px;display:flex;flex-direction:column;gap:24px">
+<span style="display:flex;align-items:center;gap:14px"><svg width="34" height="34" viewbox="0 0 64 64" aria-hidden="true"><path d="M8 12h15l13.5 38L32 58z" fill="#FFFFFF"></path><path d="M30.5 58L50 12h4L33 58z" fill="#FFFFFF"></path></svg><span class="disp" style="font-size:30px;letter-spacing:.2em;color:#FFFFFF;font-weight:600">VELORA</span></span>
+<p style="margin:0;font:500 16px/1.6 'Manrope',sans-serif">Красота в твоём ритме.</p>
+<a href="booking.html" class="btn btn-wine" style="align-self:flex-start;min-height:50px">Онлайн-запись</a>
+</div>
+<nav aria-label="Салон" style="display:flex;flex-direction:column;gap:14px"><span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B;margin-bottom:6px">Салон</span><a class="flink" href="services.html">Услуги</a><a class="flink" href="prices.html">Прайс</a><a class="flink" href="masters.html">Мастера</a><a class="flink" href="portfolio.html">Работы</a><a class="flink" href="about.html">О салоне</a><a class="flink" href="offers.html">Акции</a><a class="flink" href="gift-cards.html">Сертификаты</a></nav>
+<nav aria-label="Направления" style="display:flex;flex-direction:column;gap:14px"><span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B;margin-bottom:6px">Направления</span><a class="flink" href="category.html">Волосы</a><a class="flink" href="services.html">Окрашивание</a><a class="flink" href="services.html">Ногтевой сервис</a><a class="flink" href="services.html">Брови и ресницы</a><a class="flink" href="services.html">Макияж</a><a class="flink" href="services.html">Уход за лицом</a><a class="flink" href="services.html">SPA</a></nav>
+<nav aria-label="Гостям" style="display:flex;flex-direction:column;gap:14px"><span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B;margin-bottom:6px">Гостям</span><a class="flink" href="appointments.html">Мои записи</a><a class="flink" href="contacts.html">Контакты</a><a class="flink" href="tel:+74950102030">+7 (495) 010-20-30</a><a class="flink" href="mailto:hello@velora.example">hello@velora.example</a><span style="font:500 15px/1.5 'Manrope',sans-serif">Пн–Пт 10–21 · Сб–Вс 10–20</span></nav>
+</div>
+
+<aside class="credit" aria-label="Дизайн и разработка" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;border-top:1px solid rgba(217,209,204,.2);padding-top:36px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+<span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B">Дизайн и разработка · @dev_linaaa</span>
+<p style="margin:0;font:500 16px/1.6 'Manrope',sans-serif;color:#D9D1CC">VELORA — демонстрационный проект, созданный для презентации возможностей индивидуальной веб-разработки. Понравился сайт? Создам подобный для вашего бизнеса.</p>
+</div>
+<a href="https://t.me/dev_linaaa" target="_blank" rel="noopener noreferrer">Связаться в Telegram ↗</a>
+</aside>
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;border-top:1px solid rgba(217,209,204,.2);padding-top:28px;font:500 14px/1.5 'Manrope',sans-serif;color:#A89F9B">
+<span>© 2026 VELORA · Демонстрационный проект: бренд, мастера и отзывы вымышлены</span>
+<span style="display:flex;gap:28px;flex-wrap:wrap"><a class="flink" style="font-size:14px" href="privacy.html">Конфиденциальность</a><a class="flink" style="font-size:14px" href="booking-policy.html">Условия записи и отмены</a></span>
+</div>
+</div>
+</footer>
+</div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages/appointment.js"></script>
+</body>
+</html>

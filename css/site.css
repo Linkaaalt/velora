@@ -1,0 +1,177 @@
+/* VELORA — общие стили поверх постраничных (меню, модалки, тосты, адаптив). */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.vl-lock{overflow:hidden}
+body{overflow-x:hidden}
+img{max-width:100%}
+[hidden]{display:none!important}
+.no-demo [data-demo]{display:none!important}
+button{font-family:inherit}
+button:disabled{cursor:not-allowed}
+
+/* активный пункт навигации */
+header nav a[aria-current="page"]{border-color:#852D45!important;color:#852D45!important}
+
+/* шапка на «узком десктопе» 961–1280: всё в одну строку */
+header nav a,header a[href^="tel:"]{white-space:nowrap}
+@media (min-width:961px) and (max-width:1280px){
+  header nav{gap:clamp(14px,1.9vw,26px)!important}
+  header .wrap{gap:20px!important}
+  header a[href^="tel:"]{display:none!important}
+}
+@media (min-width:961px) and (max-width:1060px){
+  header nav a{font-size:14px!important}
+  header .disp{font-size:22px!important}
+}
+.vl-sel-panel.sheet .vl-sel-group{padding-left:20px}
+/* ------------------------------------------------ burger + mobile menu */
+.vl-burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;margin-right:-8px}
+.vl-burger span{display:block;width:22px;height:1.7px;background:#211D1C}
+@media (max-width:960px){
+  .vl-burger{display:inline-flex}
+  header .wrap{min-height:68px!important;gap:12px!important}
+  header .wrap > div:last-child{gap:10px!important}
+}
+@media (max-width:420px){
+  header .btn.btn-wine{padding:0 14px!important;font-size:14px!important;min-height:42px!important}
+  header .disp{font-size:21px!important}
+  header a[aria-label*="главную"] svg{width:24px;height:24px}
+  header a[aria-label*="главную"]{gap:10px!important}
+}
+@media (max-width:340px){ header .btn.btn-wine{display:none!important} }
+
+.vl-menu{position:fixed;inset:0;z-index:80;background:#211D1C;color:#FFFFFF;display:flex;flex-direction:column;overflow-y:auto;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.vl-menu.show{opacity:1;transform:none}
+.vl-menu-demo{min-height:32px;flex:none;background:#451D2A;color:#FAF9F6;display:flex;align-items:center;justify-content:center;gap:6px;font:500 13px/1 'Manrope',sans-serif}
+.vl-menu-demo a{color:#FAF9F6;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.vl-menu-top{height:64px;flex:none;padding:0 12px 0 20px;display:flex;align-items:center;justify-content:space-between}
+.vl-menu-logo{display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none}
+.vl-menu-logo .disp{font-size:21px;font-weight:600;letter-spacing:.2em;color:#FFFFFF}
+.vl-menu-x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}
+.vl-menu-nav{padding:16px 20px 0;display:flex;flex-direction:column}
+.vl-menu .mi{display:flex;justify-content:space-between;align-items:center;min-height:56px;color:#FFFFFF;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.12)}
+.vl-menu .mi span{font:400 22px/1 'Manrope',sans-serif}
+.vl-menu .mi:hover,.vl-menu .mi[aria-current="page"]{color:#DCC6CB}
+.vl-menu-sub{padding:20px 20px 0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.vl-menu .mi2{color:#D9D1CC;text-decoration:none;font:600 16px/1 'Manrope',sans-serif;min-height:44px;display:flex;align-items:center}
+.vl-menu .mi2:hover{color:#FFFFFF}
+.vl-menu-foot{margin-top:auto;padding:24px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.vl-menu-foot p{margin:0;font:500 14px/1.5 'Manrope',sans-serif;color:#A89F9B}
+.vl-menu-foot .btn{width:100%}
+.vl-menu :focus-visible{outline-color:#DCC6CB}
+
+/* ------------------------------------------------------- toast */
+.vl-toast{position:fixed;left:50%;bottom:32px;z-index:90;background:#211D1C;color:#FFFFFF;padding:16px 22px;display:flex;gap:12px;align-items:center;font:600 15px/1.4 'Manrope',sans-serif;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);max-width:calc(100vw - 32px);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.vl-toast.show{opacity:1;transform:translate(-50%,0)}
+.vl-toast svg{flex:none}
+@media (max-width:640px){.vl-toast{bottom:16px;width:calc(100vw - 32px)}}
+
+/* ------------------------------------------------------- modal */
+.vl-overlay{position:fixed;inset:0;z-index:85;background:rgba(20,16,15,.86);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .2s;overflow-y:auto}
+.vl-overlay.show{opacity:1}
+.vl-dialog{position:relative;background:#FFFFFF;max-width:480px;width:100%;padding:40px 36px 36px;display:flex;flex-direction:column;gap:18px;transform:translateY(12px);transition:transform .25s cubic-bezier(.2,.7,.2,1);margin:auto;outline:none}
+.vl-dialog.wide{max-width:760px}
+.vl-overlay.show .vl-dialog{transform:none}
+.vl-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;cursor:pointer;color:#211D1C;display:flex;align-items:center;justify-content:center}
+.vl-x:hover{color:#852D45}
+.vl-h3{margin:0;padding-right:32px;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;color:#211D1C}
+.vl-body{margin:0;font:400 16px/1.7 'Manrope',sans-serif;color:#4A4341}
+.vl-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+@media (max-width:520px){
+  .vl-overlay{padding:0;align-items:flex-end}
+  .vl-dialog{max-width:none;padding:36px 20px calc(24px + env(safe-area-inset-bottom))}
+  .vl-actions .btn{flex:1 1 100%}
+  .vl-h3{font-size:26px}
+}
+
+/* ------------------------------------------------------- reveal */
+.vl-rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.vl-rv.vl-in{opacity:1;transform:none}
+
+/* ------------------------------------------------------- motion */
+@keyframes vl-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes vl-pop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes vl-fade{from{opacity:0}to{opacity:1}}
+.vl-ain{animation:vl-up .6s cubic-bezier(.2,.7,.2,1) both}
+.vl-pop{animation:vl-pop .35s ease}
+/* переход между страницами */
+html.vl-enter body{opacity:0;transform:translateY(8px)}
+body{transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1)}
+html.vl-leave body{opacity:0;transform:translateY(-6px);transition-duration:.18s}
+/* фото проявляются */
+img.vl-img{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+img.vl-img.vl-img-on{opacity:1}
+/* кнопки: отклик на нажатие и мягкий блик */
+.btn{transition:background .25s,color .25s,border-color .25s,transform .15s,box-shadow .3s!important;position:relative;overflow:hidden}
+.btn:active{transform:scale(.98)}
+.btn-wine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);transition:left .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.btn-wine:hover::after{left:130%}
+.btn-wine:hover{box-shadow:0 14px 30px -16px rgba(133,45,69,.75)}
+.tab{transition:background .25s,border-color .25s,color .25s,transform .15s}
+.tab:active{transform:scale(.97)}
+/* шапка: тень при прокрутке */
+header{transition:box-shadow .3s}
+header.vl-scrolled{box-shadow:0 12px 30px -22px rgba(33,29,28,.45)}
+/* мобильное меню: пункты выезжают лесенкой */
+.vl-menu .mi,.vl-menu .mi2,.vl-menu-foot{opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1),color .2s}
+.vl-menu.show .mi,.vl-menu.show .mi2,.vl-menu.show .vl-menu-foot{opacity:1;transform:none}
+.vl-menu.show .mi:nth-child(1){transition-delay:.05s}.vl-menu.show .mi:nth-child(2){transition-delay:.09s}.vl-menu.show .mi:nth-child(3){transition-delay:.13s}
+.vl-menu.show .mi:nth-child(4){transition-delay:.17s}.vl-menu.show .mi:nth-child(5){transition-delay:.21s}.vl-menu.show .mi:nth-child(6){transition-delay:.25s}
+.vl-menu.show .mi2{transition-delay:.3s}.vl-menu.show .vl-menu-foot{transition-delay:.36s}
+.vl-menu .mi span{transition:transform .25s}.vl-menu .mi:hover span{transform:translateX(6px)}
+.vl-burger span{transition:transform .25s,opacity .2s}
+.vl-burger:hover span:nth-child(2){transform:scaleX(.7);transform-origin:right}
+/* details */
+details{overflow:hidden}
+
+/* ------------------------------------------------------- custom select */
+.vl-sel-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;clip:rect(0 0 0 0)}
+.vl-sel-btn{position:relative;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;-webkit-appearance:none;appearance:none;border-radius:0;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.vl-sel-btn .vl-sel-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vl-sel-btn.vl-sel-empty .vl-sel-val{color:#6E6663}
+.vl-sel-btn:disabled{opacity:.5}
+.vl-sel-chev{position:absolute;right:16px;top:50%;margin-top:-4px;transition:transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.vl-chev-ext{transition:transform .3s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center}
+.vl-sel-chev.vl-chev-up,.vl-chev-ext.vl-chev-up{transform:rotate(180deg)}
+.vl-sel-btn.open{border-color:#211D1C}
+.vl-sel-panel{position:fixed;z-index:95;background:#FFFFFF;box-shadow:0 28px 60px -24px rgba(33,29,28,.45),0 0 0 1px #E5DFDB;opacity:0;transform:translateY(-8px) scaleY(.96);transform-origin:top center;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.vl-sel-panel.up{transform-origin:bottom center;transform:translateY(8px) scaleY(.96)}
+.vl-sel-panel.show{opacity:1;transform:none;pointer-events:auto}
+.vl-sel-list{overflow-y:auto;overscroll-behavior:contain;padding:6px 0;scrollbar-width:thin;scrollbar-color:#D9D1CC transparent}
+.vl-sel-group{padding:14px 18px 6px;font:700 11px/1.2 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#852D45}
+.vl-sel-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:10px 18px;font:600 15px/1.35 'Manrope',sans-serif;color:#211D1C;cursor:pointer;transition:background .15s,color .15s,padding-left .2s}
+.vl-sel-panel.show .vl-sel-opt{animation:vl-up .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.vl-sel-opt.act{background:#F6F2EE;padding-left:22px}
+.vl-sel-opt.on{color:#852D45}
+.vl-sel-opt[aria-disabled]{color:#A89F9B;cursor:not-allowed;text-decoration:line-through}
+.vl-sel-tick{flex:none;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.vl-sel-opt.on .vl-sel-tick{opacity:1;transform:none}
+/* мобильный bottom-sheet */
+.vl-sel-back{position:fixed;inset:0;z-index:94;background:rgba(20,16,15,.55);opacity:0;transition:opacity .25s}
+.vl-sel-back.show{opacity:1}
+.vl-sel-panel.sheet{left:0!important;right:0;bottom:0;top:auto!important;max-width:none!important;min-width:0!important;transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.7,.2,1),opacity .2s;padding-bottom:env(safe-area-inset-bottom)}
+.vl-sel-panel.sheet.show{transform:none}
+.vl-sel-panel.sheet .vl-sel-list{max-height:min(62vh,480px)!important}
+.vl-sel-panel.sheet .vl-sel-opt{min-height:52px;font-size:16px;padding:12px 20px}
+.vl-sel-head{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 6px 20px;border-bottom:1px solid #E5DFDB;font:700 13px/1.2 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6E6663}
+.vl-sel-head::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;background:#E5DFDB;border-radius:2px}
+.vl-sel-close{width:44px;height:44px;border:0;background:none;cursor:pointer;color:#211D1C;display:flex;align-items:center;justify-content:center}
+
+/* ------------------------------------------------------- общий адаптив */
+/* крупные заголовки на узких телефонах: уменьшаются по ширине экрана, без переносов */
+h1,h2,h3{-webkit-hyphens:manual;hyphens:manual}
+@media (max-width:520px){
+  .h1{font-size:clamp(36px,11vw,52px)!important}
+  h1{overflow-wrap:break-word}
+}
+@media (max-width:640px){
+  main .btn{white-space:normal;text-align:center;line-height:1.2}
+  header .btn{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .vl-rv{opacity:1;transform:none}
+  .vl-menu,.vl-toast,.vl-overlay,.vl-dialog,.vl-sel-panel,.vl-sel-back,body{transition:none!important}
+  .vl-menu .mi,.vl-menu .mi2,.vl-menu-foot{opacity:1;transform:none;transition:none}
+  .vl-ain,.vl-pop,.vl-sel-panel.show .vl-sel-opt{animation:none!important}
+  .btn-wine::after{display:none}
+}

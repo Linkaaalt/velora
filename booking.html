@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Онлайн-запись — VELORA</title>
+<meta name="description" content="Онлайн-запись в салон красоты VELORA: выберите услуги, мастера, дату и время.">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6;color:#211D1C;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#211D1C}a:hover{color:#852D45}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid #852D45;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.disp{font-family:'Playfair Display',Georgia,serif}
+.wrap{max-width:1360px;margin:0 auto;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;font:700 16px/1 'Manrope',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s;white-space:nowrap;border:0}
+.btn-wine{background:#852D45;color:#FFFFFF}.btn-wine:hover{background:#6E2539;color:#FFFFFF}
+.btn-wine:disabled{background:#C9B7BC;color:#FFFFFF;cursor:not-allowed}
+.btn-line{background:transparent;color:#211D1C;border:1.5px solid #211D1C}.btn-line:hover{background:#211D1C;color:#FFFFFF}
+.btn-ghost{background:transparent;color:#211D1C;border:1.5px solid transparent}.btn-ghost:hover{border-color:#211D1C;color:#211D1C}
+.lnk{background:none;border:0;padding:6px 0;cursor:pointer;font:700 14px/1.3 'Manrope',sans-serif;color:#211D1C;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#D9D1CC}
+.lnk:hover{color:#852D45;text-decoration-color:#852D45}
+.lnk:disabled{color:#A89F9B;cursor:not-allowed}
+.st{display:flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;cursor:pointer;font:600 15px/1.2 'Manrope',sans-serif;color:#6E6663;white-space:nowrap;min-height:44px}
+.st i{font-style:normal;width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border:1.5px solid #D9D1CC;font:700 13px/1 'Manrope',sans-serif}
+.st.done{color:#211D1C}.st.done i{background:#211D1C;border-color:#211D1C;color:#FFFFFF}
+.st.done:hover{color:#852D45}.st.done:hover i{background:#852D45;border-color:#852D45}
+.st.cur{color:#211D1C}.st.cur i{background:#852D45;border-color:#852D45;color:#FFFFFF}
+.st:disabled{cursor:default}
+.tab{min-height:44px;padding:0 16px;border:1.5px solid #E5DFDB;background:#FFFFFF;color:#211D1C;font:600 14px/1 'Manrope',sans-serif;cursor:pointer;white-space:nowrap;flex:none}
+.tab:hover{border-color:#211D1C}.tab.on{background:#211D1C;border-color:#211D1C;color:#FFFFFF}
+.tab:disabled{opacity:.35;cursor:not-allowed}.tab:disabled:hover{border-color:#E5DFDB}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 24px;align-items:center;padding:20px 0;border-bottom:1px solid #E5DFDB}
+.add{min-height:44px;min-width:132px;padding:0 16px;border:1.5px solid #211D1C;background:#FFFFFF;color:#211D1C;font:700 14px/1 'Manrope',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.add:hover{background:#211D1C;color:#FFFFFF}
+.add.on{background:#211D1C;color:#FFFFFF}
+.add:disabled{border-color:#E5DFDB;color:#A89F9B;background:#FFFFFF;cursor:not-allowed}
+.mopt{display:flex;gap:18px;align-items:center;text-align:left;padding:16px;border:1.5px solid #E5DFDB;background:#FFFFFF;cursor:pointer;width:100%;font:inherit;color:#211D1C;transition:border-color .2s}
+.mopt:hover{border-color:#211D1C}.mopt.on{border-color:#852D45;box-shadow:inset 0 0 0 1px #852D45}
+.day{aspect-ratio:1/1;min-height:44px;border:1px solid transparent;background:transparent;font:700 16px/1 'Manrope',sans-serif;color:#211D1C;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;padding:0}
+.day small{font:600 10.5px/1 'Manrope',sans-serif;color:#6E6663;letter-spacing:.02em}
+.day.free{background:#FFFFFF;border-color:#E5DFDB}.day.free:hover{border-color:#211D1C}
+.day.free::after{content:'';width:5px;height:5px;background:#2F7A52;border-radius:50%;position:absolute;bottom:7px}
+.day.sel{background:#852D45;border-color:#852D45;color:#FFFFFF}.day.sel small{color:#F3E6E9}.day.sel::after{background:#FFFFFF}
+.day.full{color:#8A817D;text-decoration:line-through;cursor:not-allowed}
+.day.off{color:#A89F9B;cursor:not-allowed}
+.day.past,.day.closed{color:#CFC8C4;cursor:not-allowed}
+.day.blank{visibility:hidden}
+.day.today:not(.sel){box-shadow:inset 0 -2px 0 #211D1C}
+.slot{min-height:48px;border:1.5px solid #E5DFDB;background:#FFFFFF;font:700 15px/1 'Manrope',sans-serif;color:#211D1C;cursor:pointer}
+.slot:hover{border-color:#211D1C}.slot.on{background:#852D45;border-color:#852D45;color:#FFFFFF}
+.slot:disabled{background:transparent;border-style:dashed;color:#A89F9B;text-decoration:line-through;cursor:not-allowed}
+.inp{width:100%;min-height:54px;padding:0 16px;border:1.5px solid #D9D1CC;background:#FFFFFF;font:500 17px/1.3 'Manrope',sans-serif;color:#211D1C;border-radius:0;-webkit-appearance:none;appearance:none}
+.inp:focus{border-color:#211D1C;outline:none}
+.inp:focus-visible{outline:2px solid #852D45;outline-offset:2px}
+.inp.bad{border-color:#B3261E}
+textarea.inp{min-height:110px;padding:14px 16px;resize:vertical;display:block}
+.flab{font:700 14px/1.3 'Manrope',sans-serif;color:#211D1C}
+.flab span{font-weight:500;color:#6E6663}
+.err{display:flex;gap:8px;align-items:flex-start;font:600 14px/1.4 'Manrope',sans-serif;color:#B3261E;margin:0}
+.err svg{flex:none;margin-top:1px}
+.chk{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.5 'Manrope',sans-serif;color:#211D1C;cursor:pointer}
+.chk input{width:22px;height:22px;margin:1px 0 0;accent-color:#852D45;flex:none;cursor:pointer}
+.chk small{display:block;font:500 13px/1.5 'Manrope',sans-serif;color:#6E6663;margin-top:2px}
+.demo-bar a{color:#FAF9F6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(250,249,246,.45)}
+.demo-short{display:none}
+@media (max-width:640px){.demo-full{display:none}.demo-short{display:inline}.hide-s{display:none!important}}
+@media (max-width:960px){.hide-m{display:none!important}}
+
+/* ---------------- страница записи ---------------- */
+.vl-burger{display:none!important} /* у мастера записи своё «закрыть» */
+.bk-shell{background:#FAF9F6;min-height:100vh}
+#bk{overflow-x:clip}
+.bk-steps{background:#FFFFFF;border-bottom:1px solid #E5DFDB;scroll-margin-top:0}
+.bk-steps ol{list-style:none;margin:0 auto;display:flex;gap:8px 32px;flex-wrap:wrap;min-height:64px;align-items:center}
+.bk-steps li{min-width:0}
+.bk-count{display:none}
+.bk-flow{padding-top:48px;padding-bottom:96px;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,28vw,380px);gap:40px clamp(32px,4vw,56px);align-items:start}
+.bk-main{min-width:0;display:flex;flex-direction:column;gap:32px}
+.bk-head{display:flex;flex-direction:column;gap:10px}
+.bk-kick{margin:0;font:700 13px/1.3 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#852D45}
+.bk-h1{margin:0;font-weight:500;font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-.015em}
+.lead{margin:0;font:500 16px/1.5 'Manrope',sans-serif;color:#4A4341}
+.note{margin:0;padding:14px 18px;background:#F0ECE7;font:500 15px/1.5 'Manrope',sans-serif;color:#4A4341;display:flex;gap:10px;align-items:flex-start}
+.note svg{flex:none;margin-top:3px}
+.note.warn{background:#F7E9E6;color:#7A231C}
+.note b{color:#211D1C}
+.note .lnk{padding:0;font-size:inherit}
+
+/* шаг 1 */
+.s1{display:flex;flex-direction:column;gap:20px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.cnt{margin:0;font:600 14px/1.4 'Manrope',sans-serif;color:#6E6663}
+.optlist{border-top:1.5px solid #211D1C}
+.opt-g{margin:0;padding:22px 0 8px;font:700 12px/1.3 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#852D45;border-bottom:1px solid #E5DFDB}
+.opt-txt{min-width:0;display:flex;flex-direction:column;gap:4px}
+.opt-n{font-size:22px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.opt-sub{font:500 14px/1.4 'Manrope',sans-serif;color:#6E6663}
+.opt-warn{font:600 13px/1.4 'Manrope',sans-serif;color:#8A5A1E}
+.opt-p{font:700 17px/1.3 'Manrope',sans-serif;text-align:right;white-space:nowrap}
+.opt-p s{display:block;font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663}
+.opt.is-blocked .opt-n,.opt.is-blocked .opt-p{color:#8A817D}
+.opt.is-offer{background:#FFFFFF;border:1px solid #E5DFDB;padding:20px;margin-top:-1px}
+.empty{margin:0;padding:32px 0;font:500 16px/1.5 'Manrope',sans-serif;color:#4A4341}
+
+/* шаг 2 */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.m-ph{width:72px;height:88px;flex:none;background:#211D1C;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font:500 30px/1 'Playfair Display',Georgia,serif;overflow:hidden}
+.m-ph img{width:72px;height:88px;object-fit:cover;display:block}
+.m-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.m-n{font-size:22px;font-weight:500;line-height:1.2}
+.m-sub{font:500 14px/1.4 'Manrope',sans-serif;color:#6E6663}
+.m-next{font:700 14px/1.4 'Manrope',sans-serif;color:#2F6B48}
+.m-next.none{color:#8A817D}
+
+/* шаг 3 */
+.s3{display:flex;flex-wrap:wrap;gap:32px 40px}
+.cal{flex:1 1 340px;min-width:0;max-width:460px;display:flex;flex-direction:column;gap:16px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cal-top .tab{width:44px;padding:0;font-size:20px}
+.cal-m{margin:0;font-size:24px;font-weight:500;text-align:center}
+.cal-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font:700 12px/1 'Manrope',sans-serif;color:#6E6663;text-align:center;letter-spacing:.06em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-month{display:flex;flex-direction:column;gap:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 13px/1.4 'Manrope',sans-serif;color:#4A4341}
+.legend i{width:7px;height:7px;border-radius:50%;background:#2F7A52;display:inline-block}
+.cal-acts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.cal-mode{display:none}
+.strip{display:none}
+.slots{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.slots-t{margin:0;font-size:24px;font-weight:500}
+.sg{display:flex;flex-direction:column;gap:10px}
+.sg-l{margin:0;font:700 13px/1 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6E6663}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.small{margin:0;font:500 14px/1.5 'Manrope',sans-serif;color:#6E6663}
+
+/* шаг 4 */
+.s4{display:flex;flex-direction:column;gap:22px;max-width:640px}
+.demo-fill{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:#F0ECE7}
+.demo-fill span{font:500 15px/1.5 'Manrope',sans-serif;color:#4A4341}
+.chks{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.chk a{font-weight:700}
+
+/* шаг 5 */
+.rv{display:flex;flex-direction:column;max-width:720px;border-top:1.5px solid #211D1C}
+.rv-row{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid #E5DFDB;align-items:start}
+.rv-l{font:700 14px/1.5 'Manrope',sans-serif;color:#6E6663}
+.rv-v{font:600 17px/1.5 'Manrope',sans-serif;white-space:pre-line;overflow-wrap:anywhere;min-width:0}
+.rv-v small{display:block;font:500 14px/1.5 'Manrope',sans-serif;color:#6E6663;white-space:pre-line}
+.rv-note{margin:20px 0 0;font:500 15px/1.6 'Manrope',sans-serif;color:#4A4341}
+
+/* сводка */
+.bk-sum{position:sticky;top:24px;background:#FFFFFF;border:1px solid #E5DFDB;display:flex;flex-direction:column;min-width:0}
+.sum-det{padding:28px 28px 8px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.sum-h{margin:0;font-weight:500;font-size:26px}
+.sum-empty{margin:0;font:500 15px/1.5 'Manrope',sans-serif;color:#6E6663}
+.sum-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sum-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #EFEAE6;align-items:flex-start}
+.sum-list .l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sum-list .n{font:700 15px/1.4 'Manrope',sans-serif;overflow-wrap:anywhere}
+.sum-list .du{font:500 13px/1.4 'Manrope',sans-serif;color:#6E6663}
+.sum-list .r{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.sum-list .p{font:700 15px/1.4 'Manrope',sans-serif;white-space:nowrap}
+.sum-list .p s{font-weight:500;color:#6E6663;margin-right:6px;font-size:13px}
+.sum-list .lnk{font-size:13px;padding:2px 0;min-height:24px}
+.sum-dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font:500 15px/1.4 'Manrope',sans-serif}
+.sum-dl dt{color:#6E6663}.sum-dl dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.sum-foot{padding:16px 28px 28px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #E5DFDB;margin-top:16px}
+.sum-tot{display:flex;flex-direction:column;gap:10px}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font:500 15px/1.4 'Manrope',sans-serif;color:#4A4341}
+.sum-row.disc{font-weight:600;color:#852D45}
+.sum-row.disc span:last-child{white-space:nowrap}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:6px;gap:12px}
+.sum-total span:first-child{font:700 16px/1 'Manrope',sans-serif}
+.sum-total .disp{font-size:34px;font-weight:500;white-space:nowrap}
+.sum-actions{display:flex;gap:8px;margin-top:10px}
+.sum-actions .btn{flex:1;width:100%}
+.sum-back{display:none;width:56px;min-height:56px;flex:none;border:1.5px solid #211D1C;background:#FFFFFF;color:#211D1C;cursor:pointer;align-items:center;justify-content:center;padding:0}
+.sum-back:hover{background:#211D1C;color:#FFFFFF}
+.sum-hint{margin:0;text-align:center;font:500 13px/1.4 'Manrope',sans-serif;color:#6E6663}
+.sum-backl{align-self:center}
+.sum-demo{margin:8px 0 0;display:flex;gap:10px;align-items:flex-start;font:500 13px/1.5 'Manrope',sans-serif;color:#6E6663}
+.sum-demo svg{flex:none;margin-top:2px}
+.sum-toggle{display:none}
+.bk-scrim{display:none}
+.m-demo{display:none}
+
+/* успех */
+.ok{padding-top:80px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:48px 80px}
+.ok-l{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px;max-width:620px}
+.ok-ic{width:64px;height:64px;background:#852D45;display:flex;align-items:center;justify-content:center}
+.ok-h{margin:0;font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.02em}
+.ok-p{margin:0;font:500 19px/1.6 'Manrope',sans-serif;color:#4A4341}
+.ok-p b{color:#211D1C;white-space:nowrap}
+.ok-acts{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
+.ok-dl{flex:1 1 380px;min-width:0;margin:0;background:#FFFFFF;border:1px solid #E5DFDB;padding:32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;font:500 16px/1.5 'Manrope',sans-serif;align-content:start}
+.ok-dl dt{color:#6E6663}.ok-dl dd{margin:0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+.ok-dl dd.tot{font-weight:700}
+
+/* -------- планшет и телефон: сводка — липкая плашка снизу -------- */
+@media (max-width:960px){
+  .bk-flow{display:block;padding-top:28px;padding-bottom:calc(var(--barh,150px) + 40px)}
+  .bk-main{gap:24px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:calc(-1 * clamp(16px,4vw,56px));margin-right:calc(-1 * clamp(16px,4vw,56px));padding:0 clamp(16px,4vw,56px) 2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .bk-sum{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;border:0;border-top:1px solid #E5DFDB;box-shadow:0 -12px 30px -20px rgba(33,29,28,.35);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px)}
+  .sum-det,.sum-tot,.sum-backl,.sum-demo,.sum-hint{display:none}
+  .bk-sum.open .sum-det{display:flex;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(16px,4vw,56px) 8px}
+  .bk-sum.open .sum-tot{display:flex}
+  .bk-sum.open .sum-toggle .tr{visibility:hidden}
+  .sum-foot{margin-top:0;border-top:0;padding:12px clamp(16px,4vw,56px) calc(12px + env(safe-area-inset-bottom));gap:12px}
+  .bk-sum.open .sum-foot{border-top:1px solid #E5DFDB}
+  .sum-toggle{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;width:100%;background:none;border:0;padding:2px 0;text-align:left;cursor:pointer;color:#211D1C;font:inherit}
+  .sum-toggle .tl{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .sum-toggle .t1{display:flex;align-items:center;gap:6px;font:700 14px/1.3 'Manrope',sans-serif;min-width:0}
+  .sum-toggle .t1 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .sum-toggle .t1 svg{flex:none;transition:transform .2s}
+  .bk-sum.open .sum-toggle .t1 svg{transform:rotate(180deg)}
+  .sum-toggle .t2{font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sum-toggle .tr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+  .sum-toggle .tr s{font:500 13px/1 'Manrope',sans-serif;color:#6E6663}
+  .sum-toggle .tr .disp{font-size:24px;font-weight:500;line-height:1;white-space:nowrap}
+  .sum-actions{margin-top:0}
+  .sum-actions .btn{min-height:54px}
+  .sum-back{display:flex;min-height:54px;width:54px}
+  .bk-scrim{display:block;position:fixed;inset:0;z-index:59;background:rgba(20,16,15,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+  .bk-scrim.show{opacity:1;pointer-events:auto}
+  .m-demo{display:flex;margin:0;gap:8px;font:500 13px/1.5 'Manrope',sans-serif;color:#6E6663}
+  .m-demo svg{flex:none;margin-top:1px}
+  body[data-page="booking"] .vl-toast{bottom:calc(var(--barh,150px) + 12px)}
+  .ok{padding-top:48px;padding-bottom:72px}
+}
+
+/* -------- телефон -------- */
+@media (max-width:640px){
+  .bk-steps ol{flex-wrap:nowrap;gap:6px;min-height:56px}
+  .bk-steps li:not(.is-cur) .st span{display:none}
+  .bk-steps li.is-cur{flex:1 1 auto}
+  .bk-steps li.is-cur .st span{overflow:hidden;text-overflow:ellipsis}
+  .st{gap:8px;font-size:14px}
+  .st i{width:28px;height:28px}
+  .bk-count{display:block;margin-left:auto;flex:none;font:700 14px/1 'Manrope',sans-serif;color:#6E6663}
+  .bk-flow{padding-top:22px}
+  .bk-head{gap:6px}
+  .bk-kick{font-size:12px}
+  .opt{grid-template-columns:minmax(0,1fr) auto;padding:16px 0;gap:10px 16px}
+  .opt .add{grid-column:1/-1;width:100%}
+  .opt-n{font-size:20px}
+  .opt.is-offer{padding:16px}
+  .mopt{gap:14px;padding:12px}
+  .m-n{font-size:20px}
+  /* лента дней вместо месяца */
+  .cal{max-width:none;gap:14px}
+  .cal-mode{display:inline-block}
+  .s3[data-cal="strip"] .cal-month{display:none}
+  .s3[data-cal="strip"] .strip{display:flex}
+  .strip{gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 2px;scroll-padding:0 16px}
+  .strip::-webkit-scrollbar{display:none}
+  .d{flex:none;width:58px;min-height:68px;border:1.5px solid #E5DFDB;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 18px/1 'Manrope',sans-serif;color:#211D1C;cursor:pointer;padding:0}
+  .d small{font:600 12px/1 'Manrope',sans-serif;color:#6E6663}
+  .d.on{background:#852D45;border-color:#852D45;color:#FFFFFF}.d.on small{color:#F3E6E9}
+  .d:disabled{background:transparent;color:#A89F9B;cursor:not-allowed}
+  .d.full:disabled{text-decoration:line-through}
+  .strip-m{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font:700 11px/1 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#852D45;align-self:center;padding:0 2px}
+  .cal-grid,.cal-wd{gap:3px}
+  .day{aspect-ratio:auto;height:46px}
+  .s3[data-cal="strip"] .legend{display:none}
+  .slots{gap:16px}
+  .slots-t{font-size:22px}
+  .sg-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .rv-row{grid-template-columns:minmax(0,1fr) auto;padding:18px 0;gap:6px 16px}
+  .rv-l{grid-column:1;grid-row:1}
+  .rv-row .lnk{grid-column:2;grid-row:1;padding:0}
+  .rv-v{grid-column:1/-1;font-size:16px}
+  .ok{padding-top:36px;gap:32px}
+  .ok-p{font-size:17px}
+  .ok-acts .btn{flex:1 1 100%}
+  .ok-dl{padding:22px 20px;grid-template-columns:minmax(0,1fr);gap:4px}
+  .ok-dl dd{margin-bottom:10px}
+  .demo-fill{padding:14px 16px}
+}
+@media (max-width:360px){
+  .sg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .day{font-size:15px}
+  .day small{font-size:9.5px}
+}
+/* -------- анимации -------- */
+.day,.d,.slot,.mopt,.add,.tab,.st i,.chk input{transition:background-color .22s,border-color .22s,color .22s,box-shadow .22s,transform .16s cubic-bezier(.2,.7,.2,1)}
+.day:not(:disabled):active,.d:not(:disabled):active,.slot:not(:disabled):active,.add:not(:disabled):active,.tab:not(:disabled):active{transform:scale(.95)}
+.mopt:active{transform:scale(.985)}
+.slot.on,.day.sel,.d.on{animation:bkPop .32s cubic-bezier(.2,.7,.2,1)}
+.mopt.on .m-ph{animation:bkPop .32s cubic-bezier(.2,.7,.2,1)}
+.mopt .m-ph img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mopt:hover .m-ph img{transform:scale(1.06)}
+.bk-pane.enter{animation:bkIn .42s cubic-bezier(.2,.7,.2,1) both}
+.bk-pane.enter-back{animation:bkInBack .42s cubic-bezier(.2,.7,.2,1) both}
+.bk-head{transition:opacity .2s}
+.cal-grid.slide-l{animation:bkIn .32s cubic-bezier(.2,.7,.2,1) both}
+.cal-grid.slide-r{animation:bkInBack .32s cubic-bezier(.2,.7,.2,1) both}
+.btn.pulse{animation:bkPulse .5s cubic-bezier(.2,.7,.2,1)}
+.btn.is-busy{position:relative;gap:10px}
+.btn.is-busy::before{content:'';width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#FFFFFF;border-radius:50%;animation:bkSpin .8s linear infinite;flex:none}
+.shake{animation:bkShake .4s ease}
+.err:not([hidden]){animation:bkFade .25s ease both}
+.note{animation:bkFade .3s ease both}
+#bk-ok.enter .ok-l>*,#bk-ok.enter .ok-dl{animation:bkUp .6s cubic-bezier(.2,.7,.2,1) both}
+#bk-ok.enter .ok-l>*:nth-child(2){animation-delay:.08s}
+#bk-ok.enter .ok-l>*:nth-child(3){animation-delay:.14s}
+#bk-ok.enter .ok-l>*:nth-child(4){animation-delay:.2s}
+#bk-ok.enter .ok-l>*:nth-child(5){animation-delay:.26s}
+#bk-ok.enter .ok-dl{animation-delay:.22s}
+#bk-ok.enter .ok-l>.ok-ic.draw{animation:bkPop .5s cubic-bezier(.2,.7,.2,1) both}
+.ok-ic.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:bkDraw .55s .25s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes bkIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes bkInBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes bkUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bkFade{from{opacity:0}to{opacity:1}}
+@keyframes bkPop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes bkPulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes bkSpin{to{transform:rotate(360deg)}}
+@keyframes bkShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes bkDraw{to{stroke-dashoffset:0}}
+@keyframes bkSheet{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:960px){
+  .bk-sum{transition:box-shadow .25s}
+  .bk-sum.open{box-shadow:0 -20px 50px -20px rgba(33,29,28,.5)}
+  .sum-det.sheet-in{animation:bkSheet .32s cubic-bezier(.2,.7,.2,1) both}
+  .bk-sum.open .sum-tot{animation:bkFade .3s ease both}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .ok-ic path{stroke-dashoffset:0!important}
+  .btn.is-busy::before{display:none}
+}
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="booking">
+<div class="bk-shell">
+
+<div class="demo-bar" role="region" aria-label="Демонстрационный режим" style="background:#451D2A;color:#FAF9F6">
+<div class="wrap" style="min-height:34px;display:flex;align-items:center;justify-content:center;gap:8px;font:500 13px/1.3 'Manrope',sans-serif;text-align:center">
+<span class="demo-full">Демонстрационный сайт · Хотите такой для своего бизнеса?</span><span class="demo-short">Демо-сайт ·</span>
+<a href="https://t.me/dev_linaaa" target="_blank" rel="noopener noreferrer"><span class="demo-full">Обсудить проект ↗</span><span class="demo-short">Заказать подобный ↗</span></a>
+</div>
+</div>
+
+<header style="background:#FFFFFF;border-bottom:1px solid #E5DFDB">
+<div class="wrap" style="min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+<a href="index.html" aria-label="VELORA — на главную" data-leave style="text-decoration:none;display:flex;align-items:center;gap:12px"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h15l13.5 38L32 58z" fill="#211D1C"></path><path d="M30.5 58L50 12h4L33 58z" fill="#211D1C"></path></svg><span class="disp" style="font-size:23px;font-weight:600;letter-spacing:.2em">VELORA</span></a>
+<span class="disp hide-s" style="font-size:22px">Онлайн-запись</span>
+<a href="index.html" data-leave aria-label="Вернуться на сайт" style="display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 'Manrope',sans-serif;text-decoration:none;min-height:44px;min-width:44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span class="hide-s">Вернуться на сайт</span></a>
+</div>
+</header>
+
+<main id="bk">
+<nav id="bk-steps" class="bk-steps" aria-label="Шаги записи">
+<ol class="wrap" id="bk-steps-list"></ol>
+</nav>
+
+<div id="bk-flow" class="wrap bk-flow">
+<section class="bk-main" aria-labelledby="step-title">
+<div class="bk-head" aria-live="polite" aria-atomic="true">
+<p class="bk-kick" id="step-kick">Шаг 1 из 5</p>
+<h1 id="step-title" class="disp bk-h1" tabindex="-1">Выберите услуги</h1>
+</div>
+<div id="bk-body">
+<noscript><p class="note">Для онлайн-записи нужен включённый JavaScript. Вы также можете записаться по телефону +7 (495) 010-20-30.</p></noscript>
+</div>
+<p class="m-demo" data-demo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6663" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.5"></path></svg>Демо-режим: запись хранится только в этом браузере, визит и оплата не предполагаются.</p>
+</section>
+
+<aside id="bk-sum" class="bk-sum" aria-labelledby="sum-t">
+<div class="sum-det" id="sum-det">
+<h2 id="sum-t" class="disp sum-h">Ваша запись</h2>
+<div id="sum-items"></div>
+<dl class="sum-dl" id="sum-dl"></dl>
+</div>
+<div class="sum-foot">
+<div class="sum-tot" id="sum-tot"></div>
+<button type="button" class="sum-toggle" id="sum-toggle" aria-expanded="false" aria-controls="sum-det"></button>
+<div class="sum-actions">
+<button type="button" class="sum-back" id="sum-back" aria-label="Назад, к предыдущему шагу"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="btn btn-wine" id="bk-next" aria-busy="false">Продолжить</button>
+</div>
+<p class="sum-hint" id="sum-hint" aria-live="polite"></p>
+<button type="button" class="lnk sum-backl" id="sum-backl">Назад</button>
+<p class="sum-demo" data-demo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6663" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.5"></path></svg>Демо-режим: запись сохраняется только в этом браузере. Салон её не получит, визит и оплата не предполагаются.</p>
+</div>
+</aside>
+</div>
+
+<section id="bk-ok" class="wrap ok" aria-labelledby="ok-t" hidden></section>
+</main>
+<div class="bk-scrim" id="bk-scrim" aria-hidden="true"></div>
+
+</div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages/booking.js"></script>
+</body>
+</html>

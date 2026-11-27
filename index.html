@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELORA — главная</title>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F6;color:#211D1C;font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#211D1C}a:hover{color:#852D45}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid #852D45;outline-offset:3px}
+.disp{font-family:'Playfair Display',Georgia,'Times New Roman',serif}
+.wrap{max-width:1360px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+.kicker{margin:0;font:700 13px/1.3 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#852D45}
+.h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.015em}
+.lead{margin:0;font:400 18px/1.6 'Manrope',sans-serif;color:#4A4341}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;font:700 16px/1 'Manrope',sans-serif;text-decoration:none;border-radius:0;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap;border:0}
+.btn-wine{background:#852D45;color:#FFFFFF}
+.btn-wine:hover{background:#6E2539;color:#FFFFFF}
+.btn-white{background:#FFFFFF;color:#451D2A}
+.btn-white:hover{background:#F0ECE7;color:#451D2A}
+.btn-outline-l{background:transparent;color:#FFFFFF;border:1.5px solid rgba(255,255,255,.75)}
+.btn-outline-l:hover{background:#FFFFFF;color:#211D1C}
+.btn-outline{background:transparent;color:#211D1C;border:1.5px solid #211D1C}
+.btn-outline:hover{background:#211D1C;color:#FFFFFF}
+.alink{display:inline-flex;align-items:center;gap:10px;font:700 16px/1.3 'Manrope',sans-serif;color:#211D1C;text-decoration:none}
+.alink svg{transition:transform .25s}
+.alink:hover{color:#852D45}.alink:hover svg{transform:translateX(4px)}
+.nav a{font:600 15px/1 'Manrope',sans-serif;text-decoration:none;color:#211D1C;padding:10px 0;border-bottom:1.5px solid transparent}
+.nav a:hover{border-color:#211D1C;color:#211D1C}
+.ph{position:relative;overflow:hidden;background:#CFC9C4}
+.ph-cap{position:absolute;left:20px;right:20px;bottom:18px;font:600 12px/1.5 'Manrope',sans-serif;color:rgba(255,255,255,.88);pointer-events:none}
+.ph-cap b{display:block;letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
+.ph.lt .ph-cap{color:#3A3331}
+.notes-off .ph-cap{display:none}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 20px;border-right:1px solid #E5DFDB}
+.field label{font:700 12px/1 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6E6663}
+.field select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:600 17px/1.3 'Manrope',sans-serif;color:#211D1C;padding:6px 28px 6px 0;min-height:36px;cursor:pointer;width:100%}
+.field{position:relative}
+.field .chev{position:absolute;right:22px;bottom:27px;pointer-events:none}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(200px,20vw,300px);gap:16px}
+.dir{position:relative;display:block;text-decoration:none;color:#211D1C;overflow:hidden}
+.dir .ph{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.dir:hover .ph{transform:scale(1.035)}
+.dir .plate{position:absolute;left:0;bottom:0;background:#FFFFFF;padding:18px 24px;display:flex;align-items:center;gap:18px;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(22px,2.1vw,32px);line-height:1;transition:background .25s,color .25s}
+.dir .plate small{font:600 14px/1 'Manrope',sans-serif;color:#6E6663;transition:color .25s}
+.dir:hover .plate{background:#852D45;color:#FFFFFF}.dir:hover .plate small{color:#DCC6CB}
+.m-hair{grid-column:1/8;grid-row:1/3}.m-color{grid-column:8/13;grid-row:1/2}.m-nails{grid-column:8/13;grid-row:2/3}
+.m-brows{grid-column:1/4;grid-row:3/4}.m-makeup{grid-column:4/7;grid-row:3/4}.m-face{grid-column:7/10;grid-row:3/4}.m-spa{grid-column:10/13;grid-row:3/4}
+.svc-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px 52px;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid #E5DFDB;text-decoration:none;color:#211D1C}
+.svc-row .go{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1.5px solid #E5DFDB;transition:background .2s,border-color .2s,color .2s}
+.svc-row:hover{color:#211D1C}.svc-row:hover .go{background:#852D45;border-color:#852D45;color:#FFFFFF}
+.svc-row:hover .nm{color:#852D45}
+.mcard{position:relative;display:flex;flex-direction:column;gap:18px;text-decoration:none;color:#211D1C}
+.mcard .frame{position:relative;overflow:hidden;aspect-ratio:3/4}
+.mcard .ph{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mcard:hover .ph{transform:scale(1.04)}
+.mcard .reveal{position:absolute;left:0;right:0;bottom:0;background:#451D2A;color:#FFFFFF;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;font:700 15px/1 'Manrope',sans-serif;transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mcard:hover .reveal,.mcard:focus-visible .reveal{transform:none}
+.mcard:hover .nm{color:#852D45}
+.pf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,220px);gap:16px}
+.p1{grid-column:1/6;grid-row:1/4}.p2{grid-column:6/10;grid-row:1/3}.p3{grid-column:10/13;grid-row:1/3}.p4{grid-column:6/9;grid-row:3/5}.p5{grid-column:9/13;grid-row:3/5}.p6{grid-column:1/6;grid-row:4/5}
+.pfi{position:relative;overflow:hidden;display:block;border:0;padding:0;background:none;cursor:zoom-in;text-align:left;width:100%;height:100%}
+.pfi .ph{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pfi:hover .ph{transform:scale(1.03)}
+.pfi .cap{position:absolute;left:16px;top:16px;background:#FFFFFF;padding:10px 14px;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+.pfi:hover .cap,.pfi:focus-visible .cap{opacity:1;transform:none}
+.offer-row{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:24px;align-items:center;padding:20px 0;border-top:1px solid rgba(220,198,203,.3);text-decoration:none;color:#FFFFFF}
+.offer-row:hover{color:#FFFFFF}.offer-row:hover .t{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.den{min-height:52px;padding:0 20px;border:1.5px solid #D9D1CC;background:#FFFFFF;color:#211D1C;font:700 16px/1 'Manrope',sans-serif;cursor:pointer;transition:border-color .2s}
+.den:hover{border-color:#211D1C}
+.den.on{background:#211D1C;border-color:#211D1C;color:#FFFFFF}
+.rnav{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1.5px solid #211D1C;background:transparent;color:#211D1C;cursor:pointer;transition:background .2s,color .2s}
+.rnav:hover{background:#211D1C;color:#FFFFFF}
+details{border-bottom:1px solid #E5DFDB}
+details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font:600 19px/1.4 'Manrope',sans-serif;color:#211D1C}
+details summary::-webkit-details-marker{display:none}
+details summary .pm{flex:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:transform .25s,background .25s}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{margin:0 0 26px;max-width:680px;font:400 17px/1.65 'Manrope',sans-serif;color:#4A4341}
+.flink{color:#D9D1CC;text-decoration:none;font:500 15px/1.4 'Manrope',sans-serif}
+.flink:hover{color:#FFFFFF;text-decoration:underline}
+.demo-bar a{color:#FAF9F6;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(250,249,246,.45)}
+.demo-bar a:hover{color:#FFFFFF;text-decoration-color:#FFFFFF}
+.demo-short{display:none}
+.demo-note{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.5 'Manrope',sans-serif;color:#6E6663}
+.credit a{color:#FFFFFF;font:700 15px/1.4 'Manrope',sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}
+.credit a:hover{color:#FFFFFF;border-color:#FFFFFF}
+@media (max-width:640px){.demo-full{display:none}.demo-short{display:inline}}
+@media (max-width:760px){.hero-inner{justify-content:flex-end!important;padding-bottom:140px!important}.cta-img{width:100%!important;opacity:.35}}
+@media (max-width:960px){
+.hide-m{display:none!important}
+.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+.mosaic>*{grid-column:auto!important;grid-row:auto!important}
+.mosaic .m-hair{grid-column:1/-1!important;grid-row:span 2!important}
+.pf{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+.pf>*{grid-column:auto!important;grid-row:span 2!important}
+.pf .p1{grid-column:1/-1!important}
+.svc-row{grid-template-columns:minmax(0,1fr) auto 52px}.svc-row .dur{display:none}
+.field{border-right:0;border-bottom:1px solid #E5DFDB}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- index: интерактив и адаптив ---- */
+.dir .plate{flex-wrap:wrap;max-width:100%;row-gap:6px}
+.dir .plate svg{flex:none}
+.qb-go[aria-disabled="true"]{background:#C9B7BC;cursor:not-allowed}
+#qb-meta b{font-weight:700;color:#2F6B48}
+.den{transition:border-color .2s,background .25s,color .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.den:active{transform:scale(.96)}
+.den.on{transform:translateY(-2px)}
+#g-card{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#g-card.bump{transform:rotate(-2deg) scale(1.02)}
+#g-amount{display:inline-block;transition:opacity .2s,transform .3s cubic-bezier(.2,.7,.2,1)}
+#g-amount.swap{opacity:0;transform:translateY(10px)}
+.g-custom{display:flex;flex-direction:column;gap:8px;max-width:340px}
+.g-custom label{font:700 14px/1.3 'Manrope',sans-serif}
+.g-custom input{width:100%;min-height:54px;padding:0 16px;border:1.5px solid #D9D1CC;background:#FFFFFF;font:600 17px/1.3 'Manrope',sans-serif;color:#211D1C;border-radius:0}
+.g-custom input:focus{border-color:#211D1C;outline:none}
+.g-custom input[aria-invalid="true"]{border-color:#B3261E}
+.g-err{margin:0;font:600 14px/1.4 'Manrope',sans-serif;color:#B3261E;min-height:20px}
+.btn[aria-disabled="true"]{background:#C9B7BC;cursor:not-allowed}
+/* отзывы */
+#rv-fig{touch-action:pan-y}
+#rv-fig .rv-in{display:flex;flex-direction:column;gap:36px;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+#rv-fig .rv-in.out-l{opacity:0;transform:translateX(-36px)}
+#rv-fig .rv-in.out-r{opacity:0;transform:translateX(36px)}
+#rv-fig .rv-in.pre-l{opacity:0;transform:translateX(36px);transition:none}
+#rv-fig .rv-in.pre-r{opacity:0;transform:translateX(-36px);transition:none}
+.rv-dots{display:flex;gap:8px;margin-top:4px}
+.rv-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rv-dots button span{display:block;width:8px;height:8px;border-radius:50%;background:#D9D1CC;transition:background .25s,transform .25s}
+.rv-dots button[aria-current="true"] span{background:#852D45;transform:scale(1.25)}
+/* hero */
+@keyframes vlHeroZoom{from{transform:scale(1.08)}to{transform:none}}
+@keyframes vlLineUp{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
+@keyframes vlFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-img{animation:vlHeroZoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero-line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero-line>span{display:block;animation:vlLineUp 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-line:nth-child(2)>span{animation-delay:.14s}
+.hero-fade{animation:vlFadeUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-fade.d1{animation-delay:.05s}.hero-fade.d2{animation-delay:.34s}.hero-fade.d3{animation-delay:.48s}
+.qb{animation:vlFadeUp .9s .55s cubic-bezier(.2,.7,.2,1) both}
+/* lightbox */
+.vl-dialog.lb{max-width:min(1040px,100%);padding:0;background:#211D1C;color:#FFFFFF;gap:0}
+.lb .vl-x{color:#FFFFFF;background:rgba(33,29,28,.55);z-index:2}
+.lb .vl-x:hover{color:#DCC6CB}
+.lb-stage{position:relative;background:#14100F;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lb-stage img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;transition:opacity .25s}
+.lb-stage img.ld{opacity:0}
+.lb-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;padding:20px 24px 24px}
+.lb-cap{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lb-cap b{font:600 24px/1.2 'Playfair Display',Georgia,serif}
+.lb-cap span{font:500 14px/1.4 'Manrope',sans-serif;color:#D9D1CC}
+.lb-nav{display:flex;align-items:center;gap:10px}
+.lb-nav button{width:48px;height:48px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.lb-nav button:hover{background:#FFFFFF;color:#211D1C}
+.lb-nav .lb-pos{min-width:56px;text-align:center;font:700 15px/1 'Manrope',sans-serif}
+.lb-acts{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0 24px 24px}
+.lb-acts a{color:#FFFFFF;font:700 15px/1.3 'Manrope',sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
+.lb-acts a:hover{color:#DCC6CB}
+.lb :focus-visible{outline-color:#DCC6CB}
+@media (max-width:960px){
+.qb-go{min-height:64px!important}
+}
+@media (max-width:760px){
+.pop-img{min-height:420px!important;max-height:520px!important}
+.space-card{padding:28px 24px!important}
+#space .wrap{position:relative!important;bottom:auto!important;margin-top:-80px}
+#reviews{padding-top:96px!important}
+.cta-wrap{padding-top:112px!important;padding-bottom:112px!important}
+}
+@media (max-width:520px){
+.mosaic{grid-template-columns:1fr;grid-auto-rows:200px}
+.mosaic .m-hair{grid-row:span 1!important}
+.contacts-dl{grid-template-columns:1fr!important;gap:2px 0!important}
+.contacts-dl dd{margin-bottom:12px!important}
+.dir .plate{padding:14px 18px;font-size:24px}
+.lb-cap b{font-size:20px}
+.lb-bar{padding:16px}
+.lb-acts{padding:0 16px 20px}
+}
+@media (max-width:420px){
+.pf{grid-auto-rows:130px}
+}
+@media (prefers-reduced-motion:reduce){
+.hero-img,.hero-line>span,.hero-fade,.qb{animation:none!important}
+#rv-fig .rv-in{transition:none!important}
+}
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="index">
+<div class="page" style="background:#FAF9F6">
+
+
+
+<div class="demo-bar" role="region" aria-label="Демонстрационный режим" style="background:#451D2A;color:#FAF9F6">
+<div class="wrap" style="min-height:34px;display:flex;align-items:center;justify-content:center;gap:8px;font:500 13px/1.3 'Manrope',sans-serif;text-align:center">
+<span class="demo-full">Демонстрационный сайт · Хотите такой для своего бизнеса?</span><span class="demo-short">Демо-сайт ·</span>
+<a href="https://t.me/dev_linaaa" target="_blank" rel="noopener noreferrer"><span class="demo-full">Обсудить проект ↗</span><span class="demo-short">Заказать подобный ↗</span></a>
+</div>
+</div>
+
+
+
+<header style="position:sticky;top:0;z-index:30;background:#FAF9F6;border-bottom:1px solid #E5DFDB">
+<div class="wrap" style="min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+<a href="index.html" aria-label="VELORA — на главную" style="text-decoration:none;display:flex;align-items:center;gap:14px">
+<svg width="30" height="30" viewbox="0 0 64 64" aria-hidden="true"><path d="M8 12h15l13.5 38L32 58z" fill="#211D1C"></path><path d="M30.5 58L50 12h4L33 58z" fill="#211D1C"></path></svg>
+<span class="disp" style="font-size:26px;font-weight:600;letter-spacing:.2em;color:#211D1C">VELORA</span>
+</a>
+<nav class="nav hide-m" aria-label="Основная навигация" style="display:flex;gap:34px">
+<a href="services.html">Услуги</a><a href="prices.html">Прайс</a><a href="masters.html">Мастера</a><a href="portfolio.html">Работы</a><a href="about.html">О салоне</a><a href="contacts.html">Контакты</a>
+</nav>
+<div style="display:flex;align-items:center;gap:28px">
+<a href="tel:+74950102030" class="hide-m" style="font:700 15px/1 'Manrope',sans-serif;text-decoration:none">+7 (495) 010-20-30</a>
+<a href="booking.html" class="btn btn-wine" style="min-height:48px;padding:0 24px;font-size:15px">Онлайн-запись</a>
+</div>
+</div>
+</header>
+
+<main>
+
+
+<section aria-labelledby="hero-title" style="position:relative;background:#211D1C;overflow:hidden">
+<picture>
+<source media="(max-width:760px)" srcset="assets/images/hero-mobile.webp">
+<img src="assets/images/hero-desktop.webp" alt="Модель VELORA с длинными тёмными волнистыми волосами в шёлковой блузе цвета вина" fetchpriority="high" class="hero-img" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
+</picture>
+<div class="wrap hero-inner" style="position:relative;min-height:clamp(640px,62vw,860px);display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:180px">
+<div style="max-width:620px;display:flex;flex-direction:column;gap:32px">
+<p class="hero-fade d1" style="margin:0;font:700 13px/1.3 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#DCC6CB">Москва · пространство красоты</p>
+<h1 id="hero-title" class="disp" style="margin:0;font-weight:500;font-size:clamp(60px,7.6vw,118px);line-height:.92;letter-spacing:-.025em;color:#FFFFFF"><span class="hero-line"><span>Красота</span></span><span class="hero-line"><span>в твоём <em style="font-weight:400">ритме</em></span></span></h1>
+<p class="hero-fade d2" style="margin:0;max-width:480px;font:500 20px/1.55 'Manrope',sans-serif;color:#E9E3DF">Пространство, где профессиональный уход становится временем для себя.</p>
+<div class="hero-fade d3" style="display:flex;flex-wrap:wrap;gap:14px;padding-top:4px">
+<a href="booking.html" class="btn btn-wine">Записаться онлайн</a>
+<a href="prices.html" class="btn btn-outline-l">Смотреть услуги</a>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="book" aria-labelledby="qb-title" class="wrap" style="position:relative;z-index:5;margin-top:-72px">
+<form id="qb-form" class="qb" style="background:#FFFFFF;box-shadow:0 24px 60px -28px rgba(33,29,28,.35);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));align-items:stretch">
+<h2 id="qb-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Быстрая запись</h2>
+<div class="field">
+<label for="qb-svc">Услуга</label>
+<select id="qb-svc"><option value="hair/zhenskaya-strizhka">Женская стрижка</option></select>
+<svg class="chev" width="12" height="8" viewbox="0 0 12 8" fill="none" stroke="#211D1C" stroke-width="1.6" aria-hidden="true"><path d="M1 1l5 5 5-5"></path></svg>
+</div>
+<div class="field">
+<label for="qb-master">Мастер</label>
+<select id="qb-master"><option value="any">Любой свободный</option></select>
+<svg class="chev" width="12" height="8" viewbox="0 0 12 8" fill="none" stroke="#211D1C" stroke-width="1.6" aria-hidden="true"><path d="M1 1l5 5 5-5"></path></svg>
+</div>
+<div class="field">
+<label for="qb-date">Дата</label>
+<select id="qb-date"><option value="near">Ближайшая свободная</option></select>
+<svg class="chev" width="12" height="8" viewbox="0 0 12 8" fill="none" stroke="#211D1C" stroke-width="1.6" aria-hidden="true"><path d="M1 1l5 5 5-5"></path></svg>
+</div>
+<a href="booking.html" id="qb-go" class="btn btn-wine qb-go" style="min-height:96px;height:100%;font-size:17px">Выбрать время
+<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</form>
+<p id="qb-meta" aria-live="polite" style="margin:14px 0 0;font:500 15px/1.5 'Manrope',sans-serif;color:#6E6663">Женская стрижка: 3 200–4 200 ₽ · 60–75 мин · без предоплаты</p>
+</section>
+
+
+<section aria-label="О VELORA коротко" class="wrap" style="padding-top:120px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:56px 96px;align-items:flex-end">
+<p class="disp" style="flex:1.6 1 520px;margin:0;font-weight:400;font-size:clamp(32px,3.4vw,50px);line-height:1.18;letter-spacing:-.01em">Волосы, ногти, брови, макияж и уход — в одном пространстве и в одном <em>спокойном</em> темпе.</p>
+<ul style="flex:1 1 320px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li style="display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1.5px solid #211D1C;font:600 17px/1.45 'Manrope',sans-serif"><span style="color:#852D45;font-weight:700">01</span>Запись онлайн за пару минут, без регистрации</li>
+<li style="display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid #E5DFDB;font:600 17px/1.45 'Manrope',sans-serif"><span style="color:#852D45;font-weight:700">02</span>Итоговая цена видна до подтверждения</li>
+<li style="display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid #E5DFDB;border-bottom:1px solid #E5DFDB;font:600 17px/1.45 'Manrope',sans-serif"><span style="color:#852D45;font-weight:700">03</span>Без предоплаты — оплата после визита</li>
+</ul>
+</section>
+
+
+<section aria-labelledby="dir-title" style="background:#FFFFFF">
+<div class="wrap" style="padding-top:120px;padding-bottom:120px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px">
+<h2 id="dir-title" class="h2">Направления</h2>
+<a href="services.html" id="dir-all" class="alink">Все 47 услуг <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="mosaic">
+<a href="category.html?c=hair" class="dir m-hair" data-cat="hair"><img class="ph" src="assets/images/cat-hair.webp" alt="Стилист завершает стрижку-каре" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="plate">Волосы <small>от 900 ₽</small><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a href="category.html?c=color" class="dir m-color" data-cat="color"><img class="ph" src="assets/images/cat-color.webp" alt="Длинные волосы с медово-карамельным AirTouch" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="plate">Окрашивание <small>от 4 600 ₽</small><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a href="category.html?c=nails" class="dir m-nails" data-cat="nails"><img class="ph" src="assets/images/cat-nails.webp" alt="Руки с бордовым гель-лаком на травертине" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="plate">Ногтевой сервис <small>от 300 ₽</small><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+<a href="category.html?c=brows" class="dir m-brows" data-cat="brows"><img class="ph" src="assets/images/cat-brows.webp" alt="Ухоженная бровь и ламинированные ресницы" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="plate">Брови и ресницы</span></a>
+<a href="category.html?c=makeup" class="dir m-makeup" data-cat="makeup"><img class="ph" src="assets/images/cat-makeup.webp" alt="Вечерний макияж с винными губами" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="plate">Макияж</span></a>
+<a href="category.html?c=face" class="dir m-face" data-cat="face"><img class="ph" src="assets/images/cat-face.webp" alt="Уход за лицом: руки косметолога у скул гостьи" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="plate">Уход за лицом</span></a>
+<a href="category.html?c=spa" class="dir m-spa" data-cat="spa"><img class="ph" src="assets/images/cat-spa.webp" alt="SPA-кабинет: лён, тёплые камни, свеча" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span class="plate">SPA</span></a>
+</div>
+</div>
+</section>
+
+
+<section aria-labelledby="pop-title" class="wrap" style="padding-top:128px;padding-bottom:128px;display:flex;flex-wrap:wrap;gap:56px clamp(48px,6vw,96px);align-items:stretch">
+<img class="pop-img" src="assets/images/popular.webp" alt="Гостья с гладким каре цвета горького шоколада" loading="lazy" style="flex:1 1 380px;min-width:0;min-height:640px;max-height:820px;object-fit:cover;width:100%">
+<div style="flex:1.25 1 520px;min-width:0;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:18px">
+<p class="kicker">Выбирают чаще всего</p>
+<h2 id="pop-title" class="h2">Популярные услуги</h2>
+</div>
+<div id="pop-list" style="border-top:1.5px solid #211D1C">
+
+<a href="booking.html" class="svc-row" aria-label="Записаться: Женская стрижка, от 3 200 ₽">
+<span class="disp nm" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.2;transition:color .2s">Женская стрижка</span>
+<span class="dur" style="font:500 15px/1.3 'Manrope',sans-serif;color:#6E6663">60–75 мин</span>
+<span style="font:700 18px/1.3 'Manrope',sans-serif;text-align:right">от 3 200 ₽</span>
+<span class="go" aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+
+<a href="booking.html" class="svc-row" aria-label="Записаться: AirTouch, от 12 500 ₽">
+<span class="disp nm" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.2;transition:color .2s">AirTouch</span>
+<span class="dur" style="font:500 15px/1.3 'Manrope',sans-serif;color:#6E6663">4 ч 30 мин</span>
+<span style="font:700 18px/1.3 'Manrope',sans-serif;text-align:right">от 12 500 ₽</span>
+<span class="go" aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+
+<a href="booking.html" class="svc-row" aria-label="Записаться: Маникюр с покрытием, 3 300 ₽">
+<span class="disp nm" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.2;transition:color .2s">Маникюр с покрытием</span>
+<span class="dur" style="font:500 15px/1.3 'Manrope',sans-serif;color:#6E6663">2 ч</span>
+<span style="font:700 18px/1.3 'Manrope',sans-serif;text-align:right">3 300 ₽</span>
+<span class="go" aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+
+<a href="booking.html" class="svc-row" aria-label="Записаться: Архитектура бровей, 2 600 ₽">
+<span class="disp nm" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.2;transition:color .2s">Архитектура бровей</span>
+<span class="dur" style="font:500 15px/1.3 'Manrope',sans-serif;color:#6E6663">1 ч</span>
+<span style="font:700 18px/1.3 'Manrope',sans-serif;text-align:right">2 600 ₽</span>
+<span class="go" aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+
+<a href="booking.html" class="svc-row" aria-label="Записаться: Увлажняющий уход для лица, 4 800 ₽">
+<span class="disp nm" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.2;transition:color .2s">Увлажняющий уход для лица</span>
+<span class="dur" style="font:500 15px/1.3 'Manrope',sans-serif;color:#6E6663">1 ч</span>
+<span style="font:700 18px/1.3 'Manrope',sans-serif;text-align:right">4 800 ₽</span>
+<span class="go" aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+
+<a href="booking.html" class="svc-row" aria-label="Записаться: Вечерний макияж, 5 500 ₽">
+<span class="disp nm" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.2;transition:color .2s">Вечерний макияж</span>
+<span class="dur" style="font:500 15px/1.3 'Manrope',sans-serif;color:#6E6663">1 ч 15 мин</span>
+<span style="font:700 18px/1.3 'Manrope',sans-serif;text-align:right">5 500 ₽</span>
+<span class="go" aria-hidden="true"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
+
+</div>
+<a href="prices.html" class="alink">Полный прайс <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+
+<section id="team" aria-labelledby="team-title" style="background:#F0ECE7">
+<div class="wrap" style="padding-top:120px;padding-bottom:128px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px">
+<h2 id="team-title" class="h2">Команда VELORA</h2>
+<a href="masters.html" id="team-all" class="alink">Все 8 мастеров <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div id="team-grid" class="team-grid" data-stagger style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:48px 24px">
+<a href="master.html" class="mcard">
+<div class="frame">
+<img class="ph" src="assets/images/master-alexandra-mironova.webp" alt="Портрет: Александра Миронова" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="reveal" aria-hidden="true">Познакомиться<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="disp nm" style="font-size:30px;font-weight:500;line-height:1.1;transition:color .2s">Александра Миронова</span>
+<span style="font:500 16px/1.45 'Manrope',sans-serif;color:#4A4341">Арт-директор, стилист-колорист</span>
+</div>
+</a>
+<a href="master.html" class="mcard">
+<div class="frame">
+<img class="ph" src="assets/images/master-viktoria-orlova.webp" alt="Портрет: Виктория Орлова" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="reveal" aria-hidden="true">Познакомиться<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="disp nm" style="font-size:30px;font-weight:500;line-height:1.1;transition:color .2s">Виктория Орлова</span>
+<span style="font:500 16px/1.45 'Manrope',sans-serif;color:#4A4341">Стилист-колорист</span>
+</div>
+</a>
+<a href="master.html" class="mcard">
+<div class="frame">
+<img class="ph" src="assets/images/master-sofia-volkova.webp" alt="Портрет: София Волкова" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="reveal" aria-hidden="true">Познакомиться<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="disp nm" style="font-size:30px;font-weight:500;line-height:1.1;transition:color .2s">София Волкова</span>
+<span style="font:500 16px/1.45 'Manrope',sans-serif;color:#4A4341">Брови и ресницы</span>
+</div>
+</a>
+<a href="master.html" class="mcard">
+<div class="frame">
+<img class="ph" src="assets/images/master-daria-romanova.webp" alt="Портрет: Дарья Романова" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="reveal" aria-hidden="true">Познакомиться<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="disp nm" style="font-size:30px;font-weight:500;line-height:1.1;transition:color .2s">Дарья Романова</span>
+<span style="font:500 16px/1.45 'Manrope',sans-serif;color:#4A4341">Эстетический и SPA-уход</span>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+
+<section aria-labelledby="off-title" style="background:#451D2A;color:#FFFFFF">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-wrap:wrap;gap:40px clamp(48px,6vw,96px);align-items:center">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:20px;min-width:0">
+<p style="margin:0;font:700 13px/1.3 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#DCC6CB">Первый визит</p>
+<h2 id="off-title" class="disp" style="margin:0;font-weight:500;font-size:clamp(34px,3.4vw,50px);line-height:1.04;letter-spacing:-.01em">Знакомство<br>с VELORA</h2>
+<p class="disp" style="margin:0;font-weight:500;font-size:clamp(72px,8vw,120px);line-height:.85;letter-spacing:-.04em;color:#DCC6CB">−15%</p>
+<p style="margin:0;max-width:440px;font:400 17px/1.6 'Manrope',sans-serif;color:#EADDE0">На волосы, окрашивание, ногтевой сервис, брови и ресницы — при первой записи. Скидка считается автоматически. До 31 января 2027.</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="booking.html" class="btn btn-white">Записаться со скидкой</a>
+<a href="offer.html?o=first-visit" id="fv-terms" style="font:600 15px/1.4 'Manrope',sans-serif;color:#EADDE0">Условия акции</a>
+</div>
+</div>
+<img src="assets/images/offer-first-visit.webp" alt="Гостья со светлыми кудрями улыбается своему отражению в зеркале салона" loading="lazy" style="flex:0 1 400px;min-width:0;width:100%;aspect-ratio:4/5;max-height:500px;object-fit:cover">
+</div>
+<div>
+<p style="margin:0 0 8px;font:700 13px/1.3 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#DCC6CB">Ещё предложения</p>
+<div id="offer-list">
+
+<a href="offer.html" class="offer-row">
+<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="disp t" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.15">Beauty Day</span><span style="font:400 15px/1.5 'Manrope',sans-serif;color:#DCCFD2">Маникюр с покрытием, вечерняя укладка и экспресс-уход за один визит</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font:700 20px/1 'Manrope',sans-serif">9 100 ₽</span><s style="font:500 14px/1 'Manrope',sans-serif;color:#C9AEB5">10 700 ₽</s></span>
+<svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+
+<a href="offer.html" class="offer-row">
+<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="disp t" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.15">Идеальные брови</span><span style="font:400 15px/1.5 'Manrope',sans-serif;color:#DCCFD2">Архитектура и долговременная укладка бровей</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font:700 20px/1 'Manrope',sans-serif">4 700 ₽</span><s style="font:500 14px/1 'Manrope',sans-serif;color:#C9AEB5">5 500 ₽</s></span>
+<svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+
+<a href="offer.html" class="offer-row">
+<span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="disp t" style="font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.15">Комплексный уход за волосами</span><span style="font:400 15px/1.5 'Manrope',sans-serif;color:#DCCFD2">Стрижка на средние волосы и восстанавливающий уход</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font:700 20px/1 'Manrope',sans-serif">5 500 ₽</span><s style="font:500 14px/1 'Manrope',sans-serif;color:#C9AEB5">6 500 ₽</s></span>
+<svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="works" aria-labelledby="w-title" style="background:#FFFFFF">
+<div class="wrap" style="padding-top:128px;padding-bottom:128px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px">
+<h2 id="w-title" class="h2">Наши работы</h2>
+<a href="portfolio.html" class="alink">Всё портфолио <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="pf" id="pf-grid">
+<div class="p1">
+<button type="button" class="pfi" aria-label="Открыть работу: Balayage, карамель, мастер Александра Миронова">
+<img class="ph" src="assets/images/pf-01.webp" alt="Balayage, карамель" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="cap"><span style="font:700 15px/1.3 'Manrope',sans-serif;color:#211D1C">Balayage, карамель</span><span style="font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663">Александра Миронова</span></span>
+</button>
+</div>
+<div class="p2">
+<button type="button" class="pfi" aria-label="Открыть работу: Вечерний макияж, мастер Елизавета Морозова">
+<img class="ph" src="assets/images/pf-02.webp" alt="Вечерний макияж" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="cap"><span style="font:700 15px/1.3 'Manrope',sans-serif;color:#211D1C">Вечерний макияж</span><span style="font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663">Елизавета Морозова</span></span>
+</button>
+</div>
+<div class="p3">
+<button type="button" class="pfi" aria-label="Открыть работу: Маникюр, молочный нюд, мастер Анна Белова">
+<img class="ph" src="assets/images/pf-03.webp" alt="Маникюр, молочный нюд" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="cap"><span style="font:700 15px/1.3 'Manrope',sans-serif;color:#211D1C">Маникюр, молочный нюд</span><span style="font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663">Анна Белова</span></span>
+</button>
+</div>
+<div class="p4">
+<button type="button" class="pfi" aria-label="Открыть работу: Ламинирование ресниц, мастер София Волкова">
+<img class="ph" src="assets/images/pf-04.webp" alt="Ламинирование ресниц" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="cap"><span style="font:700 15px/1.3 'Manrope',sans-serif;color:#211D1C">Ламинирование ресниц</span><span style="font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663">София Волкова</span></span>
+</button>
+</div>
+<div class="p5">
+<button type="button" class="pfi" aria-label="Открыть работу: Короткий боб, мастер Мария Соколова">
+<img class="ph" src="assets/images/pf-05.webp" alt="Короткий боб" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="cap"><span style="font:700 15px/1.3 'Manrope',sans-serif;color:#211D1C">Короткий боб</span><span style="font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663">Мария Соколова</span></span>
+</button>
+</div>
+<div class="p6">
+<button type="button" class="pfi" aria-label="Открыть работу: Педикюр, бордо, мастер Екатерина Лебедева">
+<img class="ph" src="assets/images/pf-06.webp" alt="Педикюр, бордо" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+<span class="cap"><span style="font:700 15px/1.3 'Manrope',sans-serif;color:#211D1C">Педикюр, бордо</span><span style="font:500 13px/1.3 'Manrope',sans-serif;color:#6E6663">Екатерина Лебедева</span></span>
+</button>
+</div>
+</div>
+<p data-demo style="margin:24px 0 0;font:500 14px/1.5 'Manrope',sans-serif;color:#6E6663">Иллюстративная фотосессия демонстрационного проекта.</p>
+</div>
+</section>
+
+
+<section id="space" aria-labelledby="sp-title" style="position:relative">
+<img src="assets/images/int-01-hall-panorama.webp" alt="Зал VELORA у высоких окон: дубовые консоли, круглые зеркала в латунных рамах, бархатное кресло" loading="lazy" style="display:block;width:100%;height:clamp(560px,52vw,760px);object-fit:cover">
+<div class="wrap" style="position:absolute;left:0;right:0;bottom:-64px">
+<div class="space-card" style="background:#FFFFFF;max-width:560px;padding:48px;display:flex;flex-direction:column;gap:22px;box-shadow:0 24px 60px -30px rgba(33,29,28,.3)">
+<h2 id="sp-title" class="disp" style="margin:0;font-weight:500;font-size:clamp(34px,3.4vw,46px);line-height:1.08">Пространство, где время замедляется</h2>
+<p class="lead">Мы не торопим гостей и мастеров. Поэтому результат держится дольше, а визит ощущается как отдых.</p>
+<a href="about.html" class="alink">О салоне <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</section>
+
+
+<section id="reviews" aria-labelledby="rv-title" class="wrap" style="padding-top:200px;padding-bottom:128px">
+<div style="display:flex;flex-wrap:wrap;gap:48px clamp(48px,7vw,120px)">
+<div style="flex:0 1 300px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+<div style="display:flex;flex-direction:column;gap:18px">
+<p class="kicker">Отзывы гостей</p>
+<h2 id="rv-title" class="disp" style="margin:0;font-weight:500;font-size:clamp(36px,3.6vw,52px);line-height:1.05">После визита</h2>
+<p data-demo style="margin:0;font:500 14px/1.5 'Manrope',sans-serif;color:#6E6663">Демонстрационные отзывы, имена вымышлены.</p>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<button type="button" class="rnav" id="rv-prev" aria-label="Предыдущий отзыв"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button type="button" class="rnav" id="rv-next" aria-label="Следующий отзыв"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<span id="rv-pos" style="margin-left:12px;font:700 15px/1 'Manrope',sans-serif">1 / 4</span>
+</div>
+</div>
+<figure id="rv-fig" aria-live="polite" style="flex:1 1 560px;margin:0;display:flex;flex-direction:column;gap:36px;min-width:0">
+<div role="img" aria-label="Оценка 5 из 5" style="display:flex;gap:4px">
+<svg width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" fill="#852D45" stroke="#852D45" stroke-width="1.3"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" fill="#852D45" stroke="#852D45" stroke-width="1.3"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" fill="#852D45" stroke="#852D45" stroke-width="1.3"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" fill="#852D45" stroke="#852D45" stroke-width="1.3"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg><svg width="20" height="20" viewbox="0 0 24 24" aria-hidden="true" fill="#852D45" stroke="#852D45" stroke-width="1.3"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
+</div>
+<blockquote class="disp" style="margin:0;font-weight:400;font-size:clamp(28px,3vw,42px);line-height:1.3;letter-spacing:-.005em">«Пришла с просьбой «освежить, но не потерять длину». Мария убрала ровно столько, сколько нужно, и показала, как укладывать за десять минут.»</blockquote>
+<figcaption style="display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline"><span style="font:700 18px/1.3 'Manrope',sans-serif">Ольга К.</span><span style="font:500 15px/1.4 'Manrope',sans-serif;color:#6E6663">Женская стрижка · Мария Соколова · ноябрь 2026</span></figcaption>
+</figure>
+</div>
+</section>
+
+
+<section aria-labelledby="g-title" style="background:#F0ECE7;overflow:hidden">
+<div class="wrap" style="padding-top:128px;padding-bottom:128px;display:flex;flex-wrap:wrap;gap:72px clamp(48px,7vw,120px);align-items:center">
+<div style="flex:1 1 440px;display:flex;justify-content:center;min-width:0;padding:24px 0">
+<div id="g-card" role="img" aria-label="Подарочный сертификат VELORA на 10 000 ₽" style="width:100%;max-width:540px;aspect-ratio:1.6;background:#852D45;color:#FFFFFF;padding:clamp(24px,3.6vw,44px);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-4deg);box-shadow:0 40px 70px -30px rgba(69,29,42,.55)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="display:flex;align-items:center;gap:12px"><svg width="26" height="26" viewbox="0 0 64 64" aria-hidden="true"><path d="M8 12h15l13.5 38L32 58z" fill="#FFFFFF"></path><path d="M30.5 58L50 12h4L33 58z" fill="#FFFFFF"></path></svg><span class="disp" style="font-size:24px;letter-spacing:.2em;font-weight:600">VELORA</span></span>
+<span style="font:700 12px/1.3 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F3E6E9">Сертификат</span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<span id="g-amount" class="disp" style="font-size:clamp(52px,5.4vw,80px);line-height:.9;font-weight:500">10 000 ₽</span>
+<span style="font:600 13px/1.5 'Manrope',sans-serif;color:#F3E6E9;text-align:right">№ VL-DEMO-0417<br>12 месяцев</span>
+</div>
+</div>
+</div>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:28px;max-width:580px">
+<h2 id="g-title" class="h2">Подарите время для себя</h2>
+<p class="lead">На любые услуги и к любому мастеру. Выберите номинал и оформление, добавьте пожелание — и скачайте PDF.</p>
+<div id="g-dens" role="group" aria-label="Номинал сертификата" style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" class="den" aria-pressed="false">3 000 ₽</button><button type="button" class="den" aria-pressed="false">5 000 ₽</button><button type="button" class="den on" aria-pressed="true">10 000 ₽</button><button type="button" class="den" aria-pressed="false">15 000 ₽</button><button type="button" class="den" aria-pressed="false">20 000 ₽</button>
+<button type="button" class="den">Свой</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<a href="gift-cards.html?amount=10000" id="g-go" class="btn btn-wine">Оформить сертификат</a>
+<span class="demo-note" data-demo style="max-width:260px"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#6E6663" stroke-width="1.6" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.5"></path></svg>Демо-режим: сертификат создаётся в браузере, оплата не производится.</span>
+</div>
+</div>
+</div>
+</section>
+
+
+<section aria-labelledby="f-title" style="background:#FFFFFF">
+<div class="wrap" style="padding-top:128px;padding-bottom:128px;display:flex;flex-wrap:wrap;gap:48px clamp(48px,7vw,120px)">
+<div style="flex:0 1 340px;display:flex;flex-direction:column;gap:20px">
+<h2 id="f-title" class="h2">Вопросы</h2>
+<p class="lead">Не нашли ответ? Позвоните — администратор на связи в часы работы.</p>
+<a href="tel:+74950102030" class="alink">+7 (495) 010-20-30</a>
+</div>
+<div style="flex:1 1 560px;min-width:0;border-top:1.5px solid #211D1C">
+<details open=""><summary>Как записаться?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewbox="0 0 12 12" fill="none" stroke="#211D1C" stroke-width="1.5"><path d="M6 1v10M1 6h10"></path></svg></span></summary><p>Онлайн, в пять шагов: услуга, мастер, дата и время, контакты, подтверждение. Регистрация не нужна.</p></details>
+<details><summary>Как выбрать мастера?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewbox="0 0 12 12" fill="none" stroke="#211D1C" stroke-width="1.5"><path d="M6 1v10M1 6h10"></path></svg></span></summary><p>В профиле каждого — работы, опыт и отзывы. Или выберите «Любой свободный»: система назначит специалиста, который выполняет выбранные услуги.</p></details>
+<details><summary>Как перенести или отменить визит?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewbox="0 0 12 12" fill="none" stroke="#211D1C" stroke-width="1.5"><path d="M6 1v10M1 6h10"></path></svg></span></summary><p>В разделе «Мои записи», без звонка. Просим делать это не позднее чем за 12 часов до визита.</p></details>
+<details><summary>Нужна ли предоплата?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewbox="0 0 12 12" fill="none" stroke="#211D1C" stroke-width="1.5"><path d="M6 1v10M1 6h10"></path></svg></span></summary><p>Нет. Оплата после процедуры — картой, наличными, по QR-коду или сертификатом.</p></details>
+<details><summary>Как работают сертификаты?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewbox="0 0 12 12" fill="none" stroke="#211D1C" stroke-width="1.5"><path d="M6 1v10M1 6h10"></path></svg></span></summary><p>Номинал от 3 000 до 20 000 ₽ или свой. Действует 12 месяцев на любые услуги, остаток сохраняется.</p></details>
+<details><summary>Как подготовиться к окрашиванию?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewbox="0 0 12 12" fill="none" stroke="#211D1C" stroke-width="1.5"><path d="M6 1v10M1 6h10"></path></svg></span></summary><p>Приходите с волосами, вымытыми накануне, без стайлинга. О недавнем домашнем окрашивании напишите в комментарии к записи.</p></details>
+<details><summary>Что, если я опаздываю?<span class="pm" aria-hidden="true"><svg width="14" height="14" viewbox="0 0 12 12" fill="none" stroke="#211D1C" stroke-width="1.5"><path d="M6 1v10M1 6h10"></path></svg></span></summary><p>Позвоните нам. До 15 минут постараемся провести процедуру полностью; иначе предложим сократить её или перенести визит.</p></details>
+</div>
+</div>
+</section>
+
+
+<section aria-labelledby="cta-title" style="position:relative;background:#211D1C;color:#FFFFFF;overflow:hidden">
+<img src="assets/images/final-cta.webp" alt="Портрет гостьи с короткой стрижкой в тёплом вечернем свете" loading="lazy" class="cta-img" style="position:absolute;top:0;bottom:0;right:0;width:42%;height:100%;object-fit:cover;object-position:center 30%">
+<div class="wrap cta-wrap" style="position:relative;padding-top:160px;padding-bottom:160px">
+<div style="max-width:760px;display:flex;flex-direction:column;gap:36px">
+<h2 id="cta-title" class="disp" style="margin:0;font-weight:500;font-size:clamp(52px,6.6vw,104px);line-height:.96;letter-spacing:-.025em">Время, которое принадлежит <em style="font-weight:400;color:#DCC6CB">только тебе</em></h2>
+<a href="booking.html" class="btn btn-wine" style="align-self:flex-start">Записаться онлайн</a>
+</div>
+</div>
+</section>
+
+
+<section id="contacts" aria-labelledby="c-title" class="wrap" style="padding-top:112px;padding-bottom:112px;display:flex;flex-wrap:wrap;gap:48px 72px;align-items:stretch">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:36px">
+<h2 id="c-title" class="h2" style="font-size:clamp(40px,4vw,60px)">Ул. Тихая, 12</h2>
+<dl class="contacts-dl" style="margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px 24px;font:500 17px/1.5 'Manrope',sans-serif">
+<dt style="color:#6E6663">Где</dt><dd style="margin:0">Москва, вход со двора</dd>
+<dt style="color:#6E6663">Часы</dt><dd style="margin:0">Пн–Пт 10–21 · Сб–Вс 10–20</dd>
+<dt style="color:#6E6663">Телефон</dt><dd style="margin:0"><a href="tel:+74950102030" style="text-decoration:none">+7 (495) 010-20-30</a></dd>
+<dt style="color:#6E6663">Парковка</dt><dd style="margin:0">Городская вдоль улицы, 3 места во дворе</dd>
+</dl>
+</div>
+<div role="img" aria-label="Схема: VELORA на улице Тихой, вход со двора" style="flex:1.4 1 460px;min-height:380px;background:#F0ECE7;position:relative;overflow:hidden">
+<svg viewbox="0 0 700 380" preserveaspectratio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<g fill="none" stroke="#FFFFFF" stroke-width="22"><path d="M-20 250 L720 210"></path><path d="M210 -20 L250 420"></path><path d="M500 -20 L540 420"></path></g>
+<g fill="none" stroke="#FAF9F6" stroke-width="9"><path d="M-20 90 L720 70"></path><path d="M70 -20 L95 420"></path><path d="M370 -20 L390 420"></path><path d="M630 -20 L655 420"></path></g>
+<g fill="#E5DFDB"><rect x="270" y="100" width="180" height="90"></rect><rect x="110" y="110" width="80" height="80"></rect><rect x="560" y="95" width="60" height="95"></rect><rect x="270" y="250" width="180" height="80"></rect></g>
+<circle cx="360" cy="196" r="11" fill="#852D45"></circle><circle cx="360" cy="196" r="24" fill="none" stroke="#852D45" stroke-width="1.5"></circle>
+<text x="392" y="182" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#211D1C">VELORA</text>
+<text x="392" y="202" font-family="Manrope, sans-serif" font-size="13" font-weight="500" fill="#4A4341">вход со двора</text>
+<text x="40" y="240" font-family="Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#6E6663">УЛ. ТИХАЯ</text>
+</svg>
+</div>
+<img src="assets/images/int-07-entrance.webp" alt="Вход в VELORA со двора: дубовая дверь и олива в кадке" loading="lazy" style="flex:1 1 240px;min-width:0;min-height:380px;max-height:520px;object-fit:cover;width:100%">
+</section>
+
+</main>
+
+
+<footer style="background:#211D1C;color:#D9D1CC">
+<div class="wrap" style="padding-top:88px;padding-bottom:40px;display:flex;flex-direction:column;gap:72px">
+<div style="display:flex;flex-wrap:wrap;gap:48px 72px;justify-content:space-between">
+<div style="flex:1 1 300px;max-width:360px;display:flex;flex-direction:column;gap:24px">
+<span style="display:flex;align-items:center;gap:14px"><svg width="34" height="34" viewbox="0 0 64 64" aria-hidden="true"><path d="M8 12h15l13.5 38L32 58z" fill="#FFFFFF"></path><path d="M30.5 58L50 12h4L33 58z" fill="#FFFFFF"></path></svg><span class="disp" style="font-size:30px;letter-spacing:.2em;color:#FFFFFF;font-weight:600">VELORA</span></span>
+<p style="margin:0;font:500 16px/1.6 'Manrope',sans-serif">Красота в твоём ритме.</p>
+<a href="booking.html" class="btn btn-wine" style="align-self:flex-start;min-height:50px">Онлайн-запись</a>
+</div>
+<nav aria-label="Салон" style="display:flex;flex-direction:column;gap:14px"><span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B;margin-bottom:6px">Салон</span><a class="flink" href="services.html">Услуги</a><a class="flink" href="prices.html">Прайс</a><a class="flink" href="masters.html">Мастера</a><a class="flink" href="portfolio.html">Работы</a><a class="flink" href="about.html">О салоне</a><a class="flink" href="offers.html">Акции</a><a class="flink" href="gift-cards.html">Сертификаты</a></nav>
+<nav aria-label="Направления" style="display:flex;flex-direction:column;gap:14px"><span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B;margin-bottom:6px">Направления</span><a class="flink" href="category.html">Волосы</a><a class="flink" href="services.html">Окрашивание</a><a class="flink" href="services.html">Ногтевой сервис</a><a class="flink" href="services.html">Брови и ресницы</a><a class="flink" href="services.html">Макияж</a><a class="flink" href="services.html">Уход за лицом</a><a class="flink" href="services.html">SPA</a></nav>
+<nav aria-label="Гостям" style="display:flex;flex-direction:column;gap:14px"><span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B;margin-bottom:6px">Гостям</span><a class="flink" href="appointments.html">Мои записи</a><a class="flink" href="contacts.html">Контакты</a><a class="flink" href="tel:+74950102030">+7 (495) 010-20-30</a><a class="flink" href="mailto:hello@velora.example">hello@velora.example</a></nav>
+</div>
+
+<aside class="credit" aria-label="Дизайн и разработка" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;border-top:1px solid rgba(217,209,204,.2);padding-top:36px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+<span style="font:700 13px/1 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A89F9B">Дизайн и разработка · @dev_linaaa</span>
+<p style="margin:0;font:500 16px/1.6 'Manrope',sans-serif;color:#D9D1CC">VELORA — демонстрационный проект, созданный для презентации возможностей индивидуальной веб-разработки. Понравился сайт? Создам подобный для вашего бизнеса.</p>
+</div>
+<a href="https://t.me/dev_linaaa" target="_blank" rel="noopener noreferrer">Связаться в Telegram ↗</a>
+</aside>
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;border-top:1px solid rgba(217,209,204,.2);padding-top:28px;font:500 14px/1.5 'Manrope',sans-serif;color:#A89F9B">
+<span>© 2026 VELORA · Демонстрационный проект: бренд, мастера и отзывы вымышлены</span>
+<span style="display:flex;gap:28px;flex-wrap:wrap"><a class="flink" style="font-size:14px" href="privacy.html">Конфиденциальность</a><a class="flink" style="font-size:14px" href="booking-policy.html">Условия записи и отмены</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages/index.js"></script>
+</body>
+</html>
